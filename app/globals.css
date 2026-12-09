@@ -191,103 +191,47 @@
   unicode-range: U+0E00-0E7F;
 }
 
-/* ==========================================================================
-   MOOVYENG — PLAYFUL CINEMA STUDIO DESIGN TOKENS
-   Strict 9-Color Brand Palette (Primitive -> Semantic -> Component)
-   ========================================================================== */
+/* transitions.dev inspiration: Production-ready CSS curves, spring micro-interactions & smooth state transitions */
 :root {
-  /* Primitive Tokens — Approved 9 Brand Colors ONLY */
-  --brand-orange: #F44E2B;
-  --brand-mint: #5EC4A5;
-  --brand-yellow: #F4D018;
-  --brand-violet: #655AB5;
-  --brand-lime: #B8F226;
-  --brand-gray: #EFEFEF;
-  --brand-pink: #F3CEF1;
-  --brand-blue: #3937D6;
-  --brand-ink: #0A0A0A;
-  --brand-white: #FFFFFF;
-
-  /* Semantic Tokens (Light Mode — Default) */
-  --bg-canvas: var(--brand-gray);
-  --bg-workspace: var(--brand-gray);
-  --bg-surface: var(--brand-white);
-  --bg-surface-subtle: #F7F7F7;
-  --bg-surface-muted: rgba(10, 10, 10, 0.04);
-
-  --text-primary: var(--brand-ink);
-  --text-secondary: rgba(10, 10, 10, 0.68);
-  --text-muted: rgba(10, 10, 10, 0.50);
-  --text-inverse: var(--brand-white);
-
-  --action-primary: var(--brand-orange);
-  --action-primary-hover: #E04220;
-  --action-primary-text: var(--brand-white);
-
-  --accent-success: var(--brand-mint);
-  --accent-highlight: var(--brand-yellow);
-  --accent-secondary: var(--brand-violet);
-  --accent-selected: var(--brand-lime);
-  --accent-decorative: var(--brand-pink);
-  --accent-interactive: var(--brand-blue);
-
-  --border-subtle: rgba(10, 10, 10, 0.10);
-  --border-default: rgba(10, 10, 10, 0.16);
-  --border-strong: var(--brand-ink);
-
-  /* Component Tokens */
-  --card-bg: var(--brand-white);
-  --card-border: rgba(10, 10, 10, 0.12);
-  --card-shadow: 0 2px 10px rgba(10, 10, 10, 0.04);
-  --card-shadow-hover: 0 8px 24px rgba(10, 10, 10, 0.07);
-  --input-bg: var(--brand-white);
-  --input-border: rgba(10, 10, 10, 0.18);
-  --input-focus: var(--brand-ink);
-  --doodle-stroke: var(--brand-ink);
-  --doodle-stroke-width: 2.2;
-
-  /* Motion Curves & Durations */
   --t-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --t-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-duration-btn: 140ms;
   --t-duration-fast: 180ms;
-  --t-duration-normal: 240ms;
+  --t-duration-normal: 280ms;
+
+  /* Brand Palette: Light-First (Bloom Red, Aqua, Ice Blue, Charcoal) */
+  --brand-red: #D9282D;
+  --brand-aqua: #90C9CB;
+  --brand-ice: #EAF8F9;
+  --brand-charcoal: #373737;
+
+  --bg-page: #EAF8F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F3FBFC;
+  --text-primary: #373737;
+  --text-secondary: #5A6B6C;
+  --border-subtle: rgba(144, 201, 203, 0.5);
+  --accent-primary: #D9282D;
+  --accent-secondary: #90C9CB;
 }
 
 html.dark {
-  /* Semantic Tokens (Dark Mode derived strictly from Ink Black #0A0A0A & approved accents) */
-  --bg-canvas: #0A0A0A;
-  --bg-workspace: #0A0A0A;
-  --bg-surface: #141414;
-  --bg-surface-subtle: #1B1B1B;
-  --bg-surface-muted: rgba(239, 239, 239, 0.07);
-
-  --text-primary: #EFEFEF;
-  --text-secondary: rgba(239, 239, 239, 0.72);
-  --text-muted: rgba(239, 239, 239, 0.52);
-  --text-inverse: #0A0A0A;
-
-  --border-subtle: rgba(239, 239, 239, 0.10);
-  --border-default: rgba(239, 239, 239, 0.18);
-  --border-strong: #EFEFEF;
-
-  --card-bg: #141414;
-  --card-border: rgba(239, 239, 239, 0.12);
-  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
-  --input-bg: #1B1B1B;
-  --input-border: rgba(239, 239, 239, 0.18);
-  --input-focus: #EFEFEF;
-  --doodle-stroke: #EFEFEF;
+  --bg-page: #1F1F1F;
+  --bg-surface: #2B2B2B;
+  --bg-surface-muted: #373737;
+  --text-primary: #EAF8F9;
+  --text-secondary: #90C9CB;
+  --border-subtle: rgba(144, 201, 203, 0.25);
+  --accent-primary: #D9282D;
+  --accent-secondary: #90C9CB;
 }
 
 body {
   font-family: 'Inter', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-page);
   color: var(--text-primary);
-  letter-spacing: 0.1px;
+  letter-spacing: 0.16px;
   user-select: none;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Enable smooth text selection inside Phone Preview fields & editable inputs */
@@ -300,20 +244,19 @@ textarea {
 }
 
 ::selection {
-  background-color: rgba(244, 208, 24, 0.45);
-  color: #0A0A0A;
+  background-color: rgba(217, 40, 45, 0.25);
+  color: inherit;
 }
 
 html.dark body {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-page);
   color: var(--text-primary);
 }
 
 .editorial-display {
-  font-family: 'Prompt', 'Inter', -apple-system, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: 'FC Mee Sakul', 'FC Mee Sakul Serif', 'FC MeeSakul', 'MN Rodjana', 'EB Garamond', 'Times New Roman', serif;
+  font-weight: 300;
+  letter-spacing: -0.96px;
 }
 
 .vocab-font {
@@ -402,12 +345,18 @@ html {
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  border-color: var(--border-subtle) !important;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
               opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.25s ease,
               background-color 0.25s ease,
               border-color 0.25s ease;
   will-change: transform, opacity;
+}
+
+html.dark .tool-section-card {
+  background-color: #2B2B2B !important;
+  color: #EAF8F9;
 }
 
 .tool-section-card:not(.is-collapsed) {
@@ -419,7 +368,7 @@ html {
 }
 
 .tool-section-card:hover {
-  box-shadow: var(--card-shadow-hover);
+  box-shadow: 0 8px 24px rgba(55, 55, 55, 0.08);
 }
 
 .tool-section-card.search-dimmed {
@@ -431,11 +380,11 @@ html {
 .tool-section-card.search-matched {
   opacity: 1 !important;
   filter: none;
-  box-shadow: 0 0 0 2px var(--brand-orange), var(--card-shadow-hover) !important;
+  box-shadow: 0 0 0 1.5px rgba(217, 40, 45, 0.55), 0 8px 24px rgba(217, 40, 45, 0.12) !important;
 }
 
 html.dark .tool-section-card.search-matched {
-  box-shadow: 0 0 0 2px var(--brand-orange), var(--card-shadow-hover) !important;
+  box-shadow: 0 0 0 1.5px rgba(144, 201, 203, 0.65), 0 8px 24px rgba(0, 0, 0, 0.4) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1143,14 +1092,15 @@ html.dark .anim-card.active {
 }
 
 /* =========================================================================
-   MoovyEng Playful Editorial + Doodle Micro-Interactions
+   Magical Interaction & Micro-animations (ElevenLabs Aesthetic)
    ========================================================================= */
 
+/* Dark Mode / Light Mode Celestial Transition Effect */
 html {
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 1. Subtle Shimmer for Loading States */
+/* 1. Subtle Golden Shimmer for Hero Badges & Premium Highlights */
 @keyframes shimmer-magic {
   0% {
     background-position: -200% 0;
@@ -1163,137 +1113,83 @@ html {
 .shimmer-magic {
   background: linear-gradient(
     90deg,
-    rgba(244, 208, 24, 0) 0%,
-    rgba(244, 208, 24, 0.25) 50%,
-    rgba(244, 208, 24, 0) 100%
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
   );
   background-size: 200% 100%;
-  animation: shimmer-magic 2s infinite;
+  animation: shimmer-magic 2.2s infinite;
 }
 
-/* 2. Restrained Creative Button Feedback (100-150ms) */
+.dark .shimmer-magic {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-magic 2.2s infinite;
+}
+
+/* 2. Magnetic Spring Button Hover with Starlight Glow */
 .btn-magical {
   position: relative;
-  transition: transform var(--t-duration-btn) var(--t-ease-out),
-              box-shadow var(--t-duration-fast) ease,
-              background-color var(--t-duration-fast) ease,
-              border-color var(--t-duration-fast) ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.2s ease;
   overflow: hidden;
 }
 
 .btn-magical:hover {
-  transform: translateY(-1.5px);
-  box-shadow: 0 6px 16px rgba(10, 10, 10, 0.12);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.12), 0 0 20px -2px rgba(167, 229, 211, 0.35);
 }
 
 .btn-magical:active {
-  transform: translateY(0.5px) scale(0.98);
+  transform: translateY(1px) scale(0.985);
 }
 
-/* 3. Clean Editorial Surface Card (No heavy glassmorphism/blur) */
+/* 3. Magical Glass Card with Soft Glow on Hover */
 .card-magical {
   position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
-  transition: transform var(--t-duration-normal) var(--t-ease-out),
-              box-shadow var(--t-duration-normal) ease,
-              border-color var(--t-duration-fast) ease;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(228, 228, 231, 0.85);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
 
 .card-magical:hover {
-  border-color: rgba(10, 10, 10, 0.24);
-  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+  border-color: rgba(167, 229, 211, 0.8);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.06), 0 0 24px -4px rgba(167, 229, 211, 0.25);
 }
 
 .dark .card-magical {
-  background: var(--card-bg);
-  border-color: var(--card-border);
+  background: rgba(24, 24, 27, 0.85);
+  border-color: rgba(39, 39, 42, 0.85);
 }
 
 .dark .card-magical:hover {
-  border-color: rgba(239, 239, 239, 0.28);
-  box-shadow: var(--card-shadow-hover);
+  border-color: rgba(167, 229, 211, 0.45);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.35), 0 0 24px -4px rgba(167, 229, 211, 0.15);
 }
 
-/* 4. Editorial Ink-Framed Button & Sticker Helpers */
-.btn-ink-outline {
-  border: 1.5px solid var(--border-strong);
-  box-shadow: 2px 2px 0px var(--border-strong);
-  transition: transform var(--t-duration-btn) var(--t-ease-out),
-              box-shadow var(--t-duration-btn) var(--t-ease-out),
-              background-color var(--t-duration-fast) ease;
-}
-
-.btn-ink-outline:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px var(--border-strong);
-}
-
-.btn-ink-outline:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px var(--border-strong);
-}
-
-.doodle-sticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border: 1.5px solid var(--brand-ink);
-  box-shadow: 2px 2px 0px var(--brand-ink);
-  transition: transform 200ms var(--t-ease-out);
-}
-
-.doodle-sticker:hover {
-  transform: rotate(-1.5deg) translateY(-1px);
-}
-
-/* Subtle dot-grid editorial texture for right workspace canvas */
-.editorial-dot-bg {
-  background-color: var(--bg-workspace);
-  background-image: radial-gradient(rgba(10, 10, 10, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-html.dark .editorial-dot-bg {
-  background-color: var(--bg-workspace);
-  background-image: radial-gradient(rgba(239, 239, 239, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Restrained Doodle Reveal Animation */
-@keyframes doodle-draw-in {
-  from {
-    stroke-dashoffset: 240;
-    opacity: 0.2;
-  }
-  to {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-.doodle-animate-draw {
-  stroke-dasharray: 240;
-  animation: doodle-draw-in 700ms var(--t-ease-out) forwards;
-}
-
-/* 4. Gentle Restrained Motion */
+/* 4. Ambient Floating Glow Orbs */
 @keyframes float-gentle {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-12px) rotate(2deg);
   }
 }
 
 .animate-float-slow {
-  animation: float-gentle 5s ease-in-out infinite;
+  animation: float-gentle 6s ease-in-out infinite;
 }
 
 .animate-float-delayed {
-  animation: float-gentle 6s ease-in-out infinite 1.5s;
+  animation: float-gentle 7s ease-in-out infinite 2s;
 }
 
 .spectrum-slider::-webkit-slider-thumb {

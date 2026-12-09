@@ -27,7 +27,7 @@
 ### จุดเด่นสำคัญ (Key Highlights)
 - 🎥 **Real Movie Clips Scraper**: ดึงคลิปภาพยนตร์ภาษาอังกฤษเสียงจริง (Audio: EN) จากฐานข้อมูล `clip.cafe` มาเล่นในเฟรม 16:9 แบบเรียลไทม์ พร้อมเรื่องย่อและบทพูด
 - 🧠 **Contextual AI Generation**: ใช้ AI วิเคราะห์คำศัพท์โดยอ้างอิงจากบทพูดและเนื้อเรื่องของภาพยนตร์ เพื่อสร้างประโยคตัวอย่างสั้นกระชับ (4-7 คำ) ที่ "เน้นจำฝังหัว"
-- 🎨 **Canva & ElevenLabs Inspired Design**: ดีไซน์หน้าตาสะอาดตา Editorial Magazine สไตล์ ElevenLabs พร้อมเครื่องมือปรับแต่งข้อความ สี แบ็กกราวด์วิดีโอเบลอ (Backdrop Blur) และเอฟเฟกต์ตัวหนังสือระดับมืออาชีพ
+- 🎨 **Editorial Magazine Design**: ดีไซน์หน้าตาสะอาดตา พร้อมเครื่องมือปรับแต่งข้อความ สี แบ็กกราวด์วิดีโอเบลอ (Backdrop Blur) และเอฟเฟกต์ตัวหนังสือระดับมืออาชีพ
 - ⚡ **Multi-Provider AI Architecture**: รองรับ AI 7 ค่ายชั้นนำ (Google Gemini, OpenAI, DeepSeek, Groq Cloud, Anthropic Claude, xAI Grok, Mistral) พร้อมระบบ Auto-detect คีย์และดึงโมเดลอัตโนมัติ
 - 🎞️ **Python & FFmpeg Video Export Engine**: มีเครื่องมือเรนเดอร์วิดีโอทั้งแคนวาส (ฉากหลัง + คำศัพท์ + วิดีโอหนัง + เสียง) ออกมาเป็นไฟล์ MP4 ตามอัตราส่วนต่างๆ (9:16, 4:5, 1:1, 16:9)
 

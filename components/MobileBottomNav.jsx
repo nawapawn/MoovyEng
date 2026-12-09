@@ -37,7 +37,7 @@ export default function MobileBottomNav() {
   return (
     <aside
       id="mobile-bottom-nav"
-      className="fixed bottom-0 left-0 right-0 w-full max-w-[100vw] box-border z-50 bg-white/95 dark:bg-[#1a1715]/95 border-t border-[#e7e5e4] dark:border-[#2b2724] px-2.5 pt-2 pb-2.5 backdrop-blur-lg shadow-[0_-6px_24px_rgba(0,0,0,0.08)] transition-all select-none overflow-hidden"
+      className="fixed bottom-0 left-0 right-0 w-full max-w-[100vw] box-border z-50 bg-white/95 dark:bg-[#2B2B2B]/95 border-t border-[#90C9CB]/50 dark:border-[#90C9CB]/25 px-2.5 pt-2 pb-2.5 backdrop-blur-lg shadow-[0_-6px_24px_rgba(55,55,55,0.08)] transition-all select-none overflow-hidden"
       aria-label="Mobile Bottom Actions Navigation"
     >
       <div className="max-w-2xl mx-auto space-y-1.5 w-full">
@@ -176,12 +176,12 @@ export default function MobileBottomNav() {
 
           {/* Right Group: Export & Preview Jump */}
           <div className="flex items-center gap-1 flex-shrink-0">
-            {/* Export Button — Vibrant Orange (#F44E2B) */}
+            {/* Export Button */}
             <button
               type="button"
               onClick={() => setIsExportModalOpen(true)}
               id="btn-mobile-export"
-              className="btn-ink-outline min-w-[40px] h-10 px-3 bg-[var(--brand-orange)] hover:bg-[var(--action-primary-hover)] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"
+              className="min-w-[40px] h-10 px-3 bg-[#292524] dark:bg-[#f5f5f4] hover:bg-[#0c0a09] text-white dark:text-[#0c0a09] rounded-xl text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5 t-btn-press"
               title={lang === 'th' ? 'ส่งออก' : 'Export'}
             >
               <i className="fa-solid fa-cloud-arrow-down text-xs" />
@@ -191,7 +191,7 @@ export default function MobileBottomNav() {
             {/* Return to Phone Preview */}
             <Link
               href="/"
-              className="w-10 h-10 bg-[var(--brand-ink)] dark:bg-[#EFEFEF] hover:bg-[var(--brand-orange)] text-white dark:text-[#0A0A0A] dark:hover:text-white rounded-xl transition flex items-center justify-center t-btn-press"
+              className="w-10 h-10 bg-[#0c0a09] dark:bg-white hover:bg-[#292524] text-white dark:text-[#0c0a09] rounded-xl shadow-xs transition flex items-center justify-center t-btn-press"
               title={t.viewPreview || 'View Preview'}
               aria-label={lang === 'th' ? 'ดูพรีวิว' : 'View Preview'}
             >

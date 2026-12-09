@@ -11,7 +11,7 @@
 | หมวดหมู่ | เอกสารสำคัญ | รายละเอียด |
 |---|---|---|
 | **🚀 ติดตั้งและเริ่มใช้งาน** | [docs/setup/INSTALL.md](docs/setup/INSTALL.md) | วิธีติดตั้ง Node.js, Python, FFmpeg, คำสั่งรันระบบ และการใส่ AI API Keys |
-| **🎨 การออกแบบและ UI/UX** | [docs/design/DESIGN.md](docs/design/DESIGN.md)<br>[docs/design/DESIGN_SPECIFICATION.md](docs/design/DESIGN_SPECIFICATION.md) | ElevenLabs Aesthetic, Color Palette, Typography และ Pixel Specs |
+| **🎨 การออกแบบและ UI/UX** | [docs/design/DESIGN.md](docs/design/DESIGN.md)<br>[docs/design/DESIGN_SPECIFICATION.md](docs/design/DESIGN_SPECIFICATION.md) | Color Palette, Typography และ Pixel Specs |
 | **🧠 สถาปัตยกรรม & AI Prompts** | [docs/architecture/PROJECT_OVERVIEW_AND_PROMPTS.md](docs/architecture/PROJECT_OVERVIEW_AND_PROMPTS.md) | แผนผังระบบ, Master AI Prompt ทั้งหมด และการทำงานของ Video Engine |
 
 👉 ดูสารบัญเอกสารฉบับเต็มได้ที่ **[docs/README.md](docs/README.md)**

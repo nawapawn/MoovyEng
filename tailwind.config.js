@@ -10,6 +10,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        'bloom-red': '#D9282D',
+        aqua: '#90C9CB',
+        'ice-blue': '#EAF8F9',
+        charcoal: '#373737',
+      },
       fontFamily: {
         serif: ['EB Garamond', 'serif'],
         vocab: ['Fredoka', 'Itim', 'cursive', 'sans-serif'],

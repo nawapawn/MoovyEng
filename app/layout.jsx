@@ -10,8 +10,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#EFEFEF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
+    { media: '(prefers-color-scheme: light)', color: '#EAF8F9' },
+    { media: '(prefers-color-scheme: dark)', color: '#373737' },
   ],
 };
 
@@ -151,7 +151,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[var(--bg-canvas)] text-[var(--text-primary)] min-h-[100dvh] w-full relative">
+      <body className="bg-[#f5f5f5] dark:bg-[#0c0a09] text-[#0c0a09] dark:text-[#f5f5f4] min-h-[100dvh] w-full relative">
         <VocabProvider>
           {children}
           <ExportModal />

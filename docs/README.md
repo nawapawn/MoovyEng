@@ -18,7 +18,7 @@
 
 ### 2. 🎨 การออกแบบและดีไซน์ซิสเต็ม (Design & UI/UX System)
 - **[`docs/design/DESIGN.md`](design/DESIGN.md)**
-  - คู่มือดีไซน์หลัก ElevenLabs Aesthetic (สี, Typography, Spacing, Micro-interactions)
+  - คู่มือดีไซน์หลัก (สี, Typography, Spacing, Micro-interactions)
   - กฎการออกแบบ Typography (EB Garamond, Inter, Prompt, Itim)
   - โครงสร้างธีม Light / Dark mode และสไตล์ปุ่ม
 - **[`docs/design/DESIGN_SPECIFICATION.md`](design/DESIGN_SPECIFICATION.md)**
