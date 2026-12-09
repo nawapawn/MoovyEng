@@ -163,7 +163,7 @@ export default function AboutLandingPage() {
   const handleNextSlide = () => setCarouselIndex((prev) => (prev === desktopSlides.length - 1 ? 0 : prev + 1));
 
   return (
-    <div className="min-h-screen bg-[#EAF8F9] dark:bg-[#1F1F1F] text-[#373737] dark:text-[#EAF8F9] selection:bg-[#D9282D] selection:text-white transition-colors duration-300 overflow-x-hidden relative">
+    <div className="min-h-screen bg-[#EAF8F9] dark:bg-[#1F1F1F] text-[#373737] dark:text-[#EAF8F9] selection:bg-[#D9282D] selection:text-white transition-colors duration-300 overflow-x-clip relative">
       {/* Ambient Gradient Orbs (Matching Studio / exactly) */}
       <div
         className="pointer-events-none fixed -top-24 -left-24 w-96 h-96 rounded-full opacity-50 dark:opacity-20 blur-3xl z-0"
@@ -179,7 +179,7 @@ export default function AboutLandingPage() {
       />
 
       {/* Sticky Unified Navigation */}
-      <div className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
+      <div className="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6">
         <nav
           id="main-nav"
           className={`max-w-6xl mx-auto rounded-2xl px-4 sm:px-5 transition-all duration-300 flex items-center justify-between gap-3 border ${
@@ -262,7 +262,7 @@ export default function AboutLandingPage() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-14 pb-12 sm:pt-20 sm:pb-16 px-6">
+      <section className="relative z-10 pt-28 pb-12 sm:pt-32 sm:pb-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#90C9CB] dark:border-[#90C9CB]/40 bg-white/85 dark:bg-[#2B2B2B] text-[11px] font-semibold tracking-wider uppercase text-[#373737] dark:text-[#90C9CB] mb-6 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#D9282D]" />
