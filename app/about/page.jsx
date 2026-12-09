@@ -189,6 +189,17 @@ export default function AboutLandingPage() {
               {lang.toUpperCase()}
             </button>
 
+            <a
+              href="https://github.com/nawapawn/MoovyEng"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-[#EAF8F9] dark:bg-[#373737] text-[#373737] dark:text-[#EAF8F9] border border-[#90C9CB] dark:border-[#90C9CB]/40 hover:border-[#D9282D] hover:text-[#D9282D] flex items-center justify-center transition t-btn-press"
+              title="GitHub Repository"
+              aria-label="GitHub Repository"
+            >
+              <i className="fa-brands fa-github text-sm" />
+            </a>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -428,6 +439,15 @@ export default function AboutLandingPage() {
               <Link href="/edit" className="hover:text-[#D9282D] transition">
                 {isTh ? 'สตูดิโอมือถือ' : 'Mobile Studio'}
               </Link>
+              <a
+                href="https://github.com/nawapawn/MoovyEng"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#D9282D] transition"
+              >
+                <i className="fa-brands fa-github text-sm" />
+                <span>GitHub Repo</span>
+              </a>
             </div>
             <p className="text-[11px] text-[#5A6B6C]/75 dark:text-[#90C9CB]/60">
               © {new Date().getFullYear()} MoovyEng Studio. All rights reserved.
