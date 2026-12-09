@@ -2,19 +2,18 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useVocab } from '../../context/VocabContext';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-export default function LuxuryAboutPage() {
+export default function AboutLandingPage() {
+  const { theme, toggleTheme } = useVocab();
   const [lang, setLang] = useState('th');
+  const [scrolled, setScrolled] = useState(false);
+  const [currentTime, setCurrentTime] = useState('');
   const [carouselIndex, setCarouselIndex] = useState(0);
-  const mainContainerRef = useRef(null);
+  const heroRef = useRef(null);
+  const cardDownRef = useRef(null);
+  const cardUpRef = useRef(null);
 
-  // Sync language with localStorage
   useEffect(() => {
     try {
       const savedLang = localStorage.getItem('movy_lang') || 'th';
@@ -30,65 +29,61 @@ export default function LuxuryAboutPage() {
     } catch (e) {}
   };
 
-  /**
-   * GSAP ScrollTrigger Animations
-   */
+  // Live Clock
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // 1. Hero Entrance
-      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.2 } });
-      heroTl
-        .from('.hero-title', { y: 40, opacity: 0, scale: 0.98, duration: 1.2 })
-        .from('.hero-desc', { y: 25, opacity: 0, duration: 1.0 }, '-=0.8')
-        .from('.hero-cta-btn', { y: 20, opacity: 0, scale: 0.96, stagger: 0.1, duration: 0.8 }, '-=0.7');
+    const updateTime = () => {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      setCurrentTime(`${hours}:${minutes} ${ampm}`);
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
-      // 2. Carousel Section Reveal
-      gsap.from('.carousel-section', {
-        scrollTrigger: {
-          trigger: '.carousel-section',
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        y: 40,
-        opacity: 0,
-        duration: 1.1,
-        ease: 'power3.out'
-      });
+  // Scroll effects: Navbar shrink, Hero parallax, Card parallax, IntersectionObserver reveals
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
 
-      // 3. Detailed Guide Steps
-      gsap.from('.guide-card-detail', {
-        scrollTrigger: {
-          trigger: '.guide-cards-grid',
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        y: 35,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 1.0,
-        ease: 'power2.out'
-      });
+      if (heroRef.current && y < 900) {
+        heroRef.current.style.transform = `translateY(${y * 0.28}px)`;
+        heroRef.current.style.opacity = String(Math.max(0, 1 - y / 580));
+      }
+      if (cardDownRef.current) {
+        cardDownRef.current.style.transform = `translateY(${Math.min(40, y * 0.03)}px)`;
+      }
+      if (cardUpRef.current) {
+        cardUpRef.current.style.transform = `translateY(${Math.max(-40, y * -0.03)}px)`;
+      }
+    };
 
-      // 4. Feature Pillars
-      gsap.from('.feature-card-luxury', {
-        scrollTrigger: {
-          trigger: '.feature-cards-grid',
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        y: 30,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 1.0,
-        ease: 'power2.out'
-      });
-    }, mainContainerRef);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-8');
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, [lang]);
 
-  // Content Translations
   const isTh = lang === 'th';
 
   const slides = [
@@ -99,439 +94,405 @@ export default function LuxuryAboutPage() {
       desc: isTh
         ? 'จัดวาง Phone Canvas ด้านซ้ายตรึงตำแหน่งตายตัว และเครื่องมือฝั่งขวา 4 สเต็ปอย่างเป็นระเบียบ ให้คุณเห็นผลลัพธ์ของวิดีโอทันทีทุกครั้งที่แก้ไข'
         : 'Sticky vertical canvas on the left, paired with 4 synchronized workflow modules on the right for zero-latency video authoring.',
-      img: '/screenshots/studio_overview.webp',
-      fallback: '/screenshots/studio_overview.png',
-      badge: isTh ? 'อินเทอร์เฟซเดสก์ท็อปมาตรฐาน 1440x900' : 'Desktop Studio Canvas'
-    },
-    {
-      id: 'preview_canvas',
-      tag: isTh ? '02 / พรีวิวแคนวาสมือถือ' : '02 / SMART PHONE CANVAS',
-      title: isTh ? 'จัดวางข้อความอิสระ พร้อมระบบไม้บรรทัดไกด์' : 'Interactive Draggable Canvas & Smart Guides',
-      desc: isTh
-        ? 'ทุกองค์ประกอบทั้งคำศัพท์, สัทอักษร, คำอ่านไทย, กล่องคลิป 16:9, ไวยากรณ์ และตัวอย่างประโยค สามารถคลิกลากย้ายตำแหน่งได้อย่างอิสระ พร้อมเส้นไกด์บอกระยะห่างแบบพิกเซล'
-        : 'Freely reposition target words, IPA phonetics, meaning, and video boxes with pixel-precise alignment distance indicators.',
-      img: '/screenshots/section_preview_canvas.webp',
-      fallback: '/screenshots/section_preview_canvas.png',
-      badge: isTh ? 'สัดส่วนแนวตั้ง 9:16 (TikTok / Reels / Shorts)' : '9:16 Vertical Video'
+      img: '/screenshots/hero_studio_1440.png',
     },
     {
       id: 'step1_ai',
-      tag: isTh ? '03 / ปัญญาประดิษฐ์ AI' : '03 / MULTI-AI PROMPT ENGINE',
-      title: isTh ? 'เชื่อมต่อโมเดล AI ชั้นนำระดับโลก' : 'Seamless Multi-Vendor AI Connectivity',
+      tag: isTh ? '02 / สมองกล AI 7 ค่าย' : '02 / MULTI-PROVIDER AI',
+      title: isTh ? 'รองรับ Gemini, OpenAI, Claude, Groq และอีกมากมาย' : '7 Leading AI Providers with Auto-Detection',
       desc: isTh
-        ? 'รองรับ Gemini 2.5 Pro/Flash, OpenAI GPT-4o, Groq LLaMA 3.3, Claude 3.7 Sonnet และ DeepSeek R1 ตรวจสอบ API Key อัตโนมัติและดึงโมเดลใหม่ล่าสุดทันที'
-        : 'Direct integration with Google Gemini, OpenAI, Claude 3.7, Groq, and DeepSeek for instant idiom extraction and sentence creation.',
-      img: '/screenshots/section_step1_ai.webp',
-      fallback: '/screenshots/section_step1_ai.png',
-      badge: isTh ? 'โมเดล AI มากกว่า 15+ ตัวเลือก' : '15+ Top Tier LLM Models'
+        ? 'วาง API Key แล้วระบบตรวจจับค่ายและดึงรายชื่อโมเดลให้อัตโนมัติ พร้อมระบบสำรองคำศัพท์แบบ Offline เมื่อไม่ใช้คีย์'
+        : 'Paste your API key for instant provider detection and live model discovery, backed by a zero-AI offline vocabulary engine.',
+      img: '/screenshots/section_step1_ai.png',
     },
     {
       id: 'step2_vocab',
-      tag: isTh ? '04 / คลังคำศัพท์ & บทหนัง' : '04 / CINEMA DIALOGUE SCRAPER',
-      title: isTh ? 'ค้นหาและดึงคลิปหนังฮอลลีวูดจริงแบบ HD' : 'Clip.cafe Real Dialogue Matching & Extraction',
+      tag: isTh ? '03 / คลิปภาพยนตร์จริง' : '03 / REAL MOVIE CLIPS',
+      title: isTh ? 'ดึงคลิปเสียงภาษาอังกฤษแท้จากภาพยนตร์ดัง' : 'Verified Cinema Clips & Contextual Sentences',
       desc: isTh
-        ? 'เพียงพิมพ์คำศัพท์ที่ต้องการ ระบบจะค้นหาบทสนทนาจากหนังฮอลลีวูดจริงบน Clip.cafe ดึงวิดีโอเสียงต้นฉบับมาเข้าคิวเล่นแบบไร้รอยต่อ พร้อมแต่งประโยคตามบริบทหนัง'
-        : 'Instantly query authentic cinema moments matching your idiom, audition original audio, and craft paired contextual sentences.',
-      img: '/screenshots/section_step2_vocab.webp',
-      fallback: '/screenshots/section_step2_vocab.png',
-      badge: isTh ? 'คลิปหนังแท้จากฐานข้อมูล Clip.cafe' : 'Verified Cinema Archives'
+        ? 'ค้นหาคลิปจากฐานข้อมูลภาพยนตร์จริง เล่นเสียงต้นฉบับแบบเรียลไทม์ พร้อมให้ AI แต่งประโยคตัวอย่างสั้นกระชับจำง่าย'
+        : 'Search authentic movie scenes with original English audio and craft memorable short example sentences directly from the clip.',
+      img: '/screenshots/section_step2_vocab.png',
     },
     {
       id: 'step3_ratio',
-      tag: isTh ? '05 / สัดส่วนภาพ & ห้องสี' : '05 / RATIO & COLOR LAB',
-      title: isTh ? 'สลับสัดส่วน 9:16 / 16:9 และปรับแต่งเฉดสี' : 'Solid Canvas Palette & Play Queue Sequence',
+      tag: isTh ? '04 / สัดส่วนภาพ & คิวคลิป' : '04 / RATIO & QUEUE ENGINE',
+      title: isTh ? 'สลับ 9:16 / 16:9 และส่งออกวิดีโอ MP4' : 'Instant Reframe & FFmpeg MP4 Export',
       desc: isTh
-        ? 'เลือกสัดส่วนภาพสำหรับ TikTok หรือ YouTube แนวนอน ถาดสีระดับโปร พร้อมฟังก์ชันคิวคลิปเล่นต่อเนื่องด้วย Python Media Engine'
-        : 'Toggle between 9:16 portrait and 16:9 widescreen, pick custom backdrop tones, and organize sequential playback.',
-      img: '/screenshots/section_step3_ratio.webp',
-      fallback: '/screenshots/section_step3_ratio.png',
-      badge: isTh ? 'สลับอัตราส่วนทันที ไม่ต้องรีเรนเดอร์' : 'Instant Canvas Reframe'
+        ? 'เลือกสัดส่วนสำหรับ TikTok, Reels, Shorts หรือ YouTube จัดลำดับคิวคลิปเล่นต่อเนื่อง และเรนเดอร์เป็นไฟล์ MP4 พร้อมโพสต์'
+        : 'Switch seamlessly between 9:16 portrait and 16:9 widescreen, arrange clip queues, and export ready-to-post MP4 videos.',
+      img: '/screenshots/section_step3_ratio.png',
     },
-    {
-      id: 'mobile_touch',
-      tag: isTh ? '06 / โหมดสมาร์ตโฟน' : '06 / TOUCH-OPTIMIZED MOBILE',
-      title: isTh ? 'สร้างสรรค์ได้ทุกที่ผ่านหน้าจอสมาร์ตโฟน' : 'Dedicated Mobile Interface at /edit',
-      desc: isTh
-        ? 'ออกแบบอินเทอร์เฟซแยกสำหรับมือถือโดยเฉพาะ แถบเมนูด้านล่างขนาดใหญ่แตะสัมผัสง่าย พร้อมปุ่ม Export วิดีโอบนมือถือได้ทันที'
-        : 'Fully responsive mobile creator studio with bottom action bar, thumb-reachable step navigation, and direct MP4 export.',
-      img: '/screenshots/mobile_touch_studio.webp',
-      fallback: '/screenshots/mobile_touch_studio.png',
-      badge: isTh ? 'รองรับ Touch Gesture เต็มรูปแบบ' : '414 x 896 Mobile Touch'
-    }
   ];
 
-  const currentSlide = slides[carouselIndex];
-
-  const handlePrevSlide = () => {
-    setCarouselIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-  };
-
-  const handleNextSlide = () => {
-    setCarouselIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-  };
+  const activeSlide = slides[carouselIndex];
 
   return (
-    <div
-      ref={mainContainerRef}
-      style={{
-        fontFamily: isTh ? "'Sarabun', 'Prompt', sans-serif" : "'Inter', -apple-system, sans-serif"
-      }}
-      className="min-h-screen bg-[#fafaf9] dark:bg-[#0c0a09] text-[#0c0a09] dark:text-[#f5f5f4] transition-colors duration-300 selection:bg-[#0c0a09] selection:text-white dark:selection:bg-white dark:selection:text-[#0c0a09] relative overflow-hidden"
-    >
-      {/* Ambient Floating Glow Orbs (Subtle luxury ElevenLabs background) */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="absolute top-[-10%] left-[-5%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-[#a7e5d3]/20 via-[#f4c5a8]/10 to-transparent blur-3xl animate-float-slow" />
-        <div className="absolute top-[35%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-bl from-[#c8b8e0]/20 via-[#a7e5d3]/10 to-transparent blur-3xl animate-float-delayed" />
-        <div className="absolute bottom-[-10%] left-[20%] w-[45vw] h-[45vw] rounded-full bg-gradient-to-tr from-[#f4c5a8]/15 via-transparent to-transparent blur-3xl animate-float-slow" />
-      </div>
+    <div className="min-h-screen bg-[#EAF8F9] dark:bg-[#1F1F1F] text-[#373737] dark:text-[#EAF8F9] selection:bg-[#D9282D] selection:text-white transition-colors duration-300 overflow-x-hidden relative">
+      {/* Subtle Noise Texture Overlay */}
+      <div
+        className="fixed inset-0 z-50 pointer-events-none opacity-[0.035] dark:opacity-[0.05] mix-blend-overlay"
+        style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }}
+      />
 
-      {/* Luxury Minimalist Header */}
-      <nav className="relative z-20 max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <img
-            src="/icon.svg"
-            alt="MoovyEng Logo"
-            className="w-10 h-10 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
-          />
-          <div>
-            <span className="editorial-display text-2xl font-normal tracking-tight text-[#0c0a09] dark:text-white block leading-none">
-              MoovyEng
+      {/* Sticky Editorial Navigation */}
+      <nav
+        id="main-nav"
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          scrolled
+            ? 'py-3.5 bg-[#EAF8F9]/85 dark:bg-[#1F1F1F]/85 backdrop-blur-md border-b border-[#90C9CB]/40 dark:border-[#90C9CB]/20 shadow-sm'
+            : 'py-7 bg-transparent'
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <img src="/icon.svg" alt="MoovyEng Logo" className="w-8 h-8 object-contain" />
+            <span className="text-2xl font-bold tracking-tighter font-serif text-[#373737] dark:text-[#EAF8F9]">
+              MoovyEng.
             </span>
-            <span className="text-[10px] text-[#777169] dark:text-[#a8a29e] tracking-wider uppercase font-medium">
-              Cinema Vocab Studio
-            </span>
-          </div>
-        </Link>
-
-        <div className="flex items-center gap-3">
-          {/* Language Switcher */}
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            className="px-3 py-1.5 rounded-full bg-white/80 dark:bg-[#1c1917]/80 backdrop-blur-md border border-[#e7e5e4] dark:border-[#292524] text-xs font-semibold text-[#0c0a09] dark:text-white hover:bg-white dark:hover:bg-[#25221f] transition shadow-2xs"
-            title={isTh ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'}
-          >
-            {lang.toUpperCase()}
-          </button>
-
-          <Link
-            href="/"
-            className="btn-magical px-4 py-2 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-semibold shadow-xs flex items-center gap-2"
-          >
-            <span>{isTh ? 'เข้าสู่สตูดิโอ' : 'Launch Studio'}</span>
-            <i className="fa-solid fa-arrow-right text-[10px]" />
           </Link>
+
+          <div className="hidden md:flex items-center space-x-8">
+            <a
+              href="#expertise"
+              className="text-sm text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] dark:hover:text-white transition-colors duration-300"
+            >
+              {isTh ? 'แนวคิด' : 'Expertise'}
+            </a>
+            <a
+              href="#works"
+              className="text-sm text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] dark:hover:text-white transition-colors duration-300"
+            >
+              {isTh ? 'ความสามารถหลัก' : 'Capabilities'}
+            </a>
+            <a
+              href="#showcase"
+              className="text-sm text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] dark:hover:text-white transition-colors duration-300"
+            >
+              {isTh ? 'หน้าจอสตูดิโอ' : 'Studio Showcase'}
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/80 dark:bg-[#373737] text-[#373737] dark:text-[#EAF8F9] border border-[#90C9CB] dark:border-[#90C9CB]/40 hover:border-[#D9282D] transition"
+            >
+              {lang.toUpperCase()}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-full bg-white/80 dark:bg-[#373737] text-[#373737] dark:text-[#90C9CB] border border-[#90C9CB] dark:border-[#90C9CB]/40 hover:border-[#D9282D] flex items-center justify-center transition"
+              title={isTh ? (theme === 'dark' ? 'โหมดสว่าง' : 'โหมดมืด') : theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            >
+              <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'} text-xs`} />
+            </button>
+
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#D9282D] text-white hover:bg-[#B81F24] hover:scale-105 transition-all duration-300 shadow-md"
+            >
+              {isTh ? 'เปิดสตูดิโอ' : 'Launch Studio'}
+            </Link>
+          </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <header className="relative z-10 max-w-4xl mx-auto px-6 pt-12 pb-16 text-center space-y-6">
-        <h1 className="hero-title editorial-display text-4xl sm:text-6xl text-[#0c0a09] dark:text-white font-normal tracking-tight leading-[1.12]">
-          {isTh ? (
-            <>
-              สร้างคอนเทนต์สอนภาษาอังกฤษ <br className="hidden sm:inline" />
-              <span className="italic font-serif">จากซีนภาพยนตร์จริง</span> สู่โซเชียลมีเดีย
-            </>
-          ) : (
-            <>
-              Craft English Video Lessons <br className="hidden sm:inline" />
-              <span className="italic font-serif">from Authentic Cinema Scenes</span>
-            </>
-          )}
-        </h1>
-
-        <p className="hero-desc max-w-2xl mx-auto text-sm sm:text-base text-[#777169] dark:text-[#a8a29e] leading-relaxed">
-          {isTh
-            ? 'MoovyEng รวมพลังของ Multi-AI, คลังคลิปหนังความละเอียดสูง และระบบเรนเดอร์วิดีโอ Full Canvas เพื่อสร้างคลิปสั้นสำหรับ TikTok, Reels และ YouTube Shorts ได้ในไม่กี่คลิก'
-            : 'MoovyEng seamlessly fuses multi-vendor AI reasoning, high-definition Hollywood dialogue moments, and instant full-canvas video generation in your browser.'}
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href="/"
-            className="hero-cta-btn btn-magical px-6 py-3.5 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-semibold shadow-md flex items-center gap-2.5"
-          >
-            <span>{isTh ? 'เปิดสตูดิโอบนคอม (Desktop)' : 'Launch Desktop Studio'}</span>
-            <i className="fa-solid fa-desktop text-[11px]" />
-          </Link>
-          <Link
-            href="/edit"
-            className="hero-cta-btn btn-magical px-5 py-3.5 rounded-xl bg-white dark:bg-[#1c1917] border border-[#e7e5e4] dark:border-[#292524] text-[#0c0a09] dark:text-white text-xs font-semibold shadow-2xs flex items-center gap-2"
-          >
-            <i className="fa-solid fa-mobile-screen text-xs text-[#777169] dark:text-[#a8a29e]" />
-            <span>{isTh ? 'เปิดโหมดมือถือ (Mobile /edit)' : 'Open Mobile Interface'}</span>
-          </Link>
-        </div>
-      </header>
-
-      {/* Interactive Showcase Carousel Section */}
-      <section className="carousel-section relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <div className="text-center mb-8">
-          <h2 className="editorial-display text-2xl sm:text-4xl font-normal text-[#0c0a09] dark:text-white mb-2">
-            {isTh ? 'ทัวร์ชมเครื่องมือและระบบการทำงานจริง' : 'Interactive System Tour & Workspace Gallery'}
-          </h2>
-          <p className="text-xs sm:text-sm text-[#777169] dark:text-[#a8a29e]">
-            {isTh
-              ? 'เลื่อนดูฟังก์ชันเด่นแต่ละส่วนที่ออกแบบมาเพื่อการผลิตคลิปอย่างมืออาชีพ'
-              : 'Explore each synchronized module engineered for high-engagement educational content creation'}
-          </p>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-20">
+        {/* Background Atmosphere Orbs */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+          <div
+            className="absolute -top-32 -left-32 w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] rounded-full opacity-55 dark:opacity-20 blur-3xl animate-pulse"
+            style={{ background: 'radial-gradient(circle, #90C9CB 0%, transparent 70%)' }}
+          />
+          <div
+            className="absolute top-1/3 -right-24 w-[40vw] h-[40vw] max-w-[560px] max-h-[560px] rounded-full opacity-20 dark:opacity-15 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #D9282D 0%, transparent 70%)' }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#EAF8F9] dark:to-[#1F1F1F]" />
         </div>
 
-        {/* Carousel Master Frame */}
-        <div className="card-magical rounded-3xl overflow-hidden border border-[#e7e5e4] dark:border-[#292524] bg-white/90 dark:bg-[#18181b]/90 backdrop-blur-xl shadow-xl">
-          {/* Top Window Chrome Bar */}
-          <div className="px-5 py-3.5 border-b border-[#f0efed] dark:border-[#27272a] flex items-center justify-between bg-[#fafaf9]/80 dark:bg-[#18181b]/80">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-[#ef4444]/80 inline-block" />
-              <span className="w-3 h-3 rounded-full bg-[#f59e0b]/80 inline-block" />
-              <span className="w-3 h-3 rounded-full bg-[#10b981]/80 inline-block" />
-              <span className="text-[11px] font-mono text-[#777169] dark:text-[#a8a29e] ml-2 hidden sm:inline">
-                https://moovyeng.vercel.app/
-              </span>
+        {/* Hero Content */}
+        <div className="max-w-5xl mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center">
+          <div ref={heroRef} className="max-w-4xl mx-auto transition-transform duration-100 will-change-transform">
+            <div
+              data-reveal
+              className="opacity-0 translate-y-8 transition-all duration-700 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#90C9CB] dark:border-[#90C9CB]/40 bg-white/70 dark:bg-[#2B2B2B]/80 backdrop-blur-sm text-xs font-medium tracking-wider uppercase text-[#373737] dark:text-[#90C9CB] mb-8"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#D9282D] animate-pulse" />
+              <span>{isTh ? 'AI Vocab & Movie Clip Studio' : 'AI Vocab & Movie Clip Studio'}</span>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#27272a] text-[#0c0a09] dark:text-white">
-                {currentSlide.badge}
+            <h1
+              data-reveal
+              className="opacity-0 translate-y-8 transition-all duration-700 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium leading-[1.06] tracking-tight mb-6 font-serif text-[#373737] dark:text-[#EAF8F9]"
+            >
+              MoovyEng. <br />
+              <span className="italic font-light text-[#D9282D]">
+                {isTh ? 'สตูดิโอวิดีโอภาษาอังกฤษ' : 'The cinema vocab studio.'}
               </span>
+            </h1>
+
+            <p
+              data-reveal
+              style={{ transitionDelay: '150ms' }}
+              className="opacity-0 translate-y-8 transition-all duration-700 text-base md:text-xl text-[#5A6B6C] dark:text-[#90C9CB] max-w-2xl mx-auto mb-12 font-light leading-relaxed"
+            >
+              {isTh
+                ? 'เปลี่ยนฉากภาพยนตร์ภาษาอังกฤษจริง ให้กลายเป็นวิดีโอสั้นและแฟลชการ์ดสอนคำศัพท์ระดับมืออาชีพสำหรับ TikTok, Reels และ Shorts ในไม่กี่คลิก'
+                : 'Turn authentic English movie scenes into unforgettable short-form vocabulary videos and flashcards for TikTok, Reels, and Shorts.'}
+            </p>
+
+            <div
+              data-reveal
+              style={{ transitionDelay: '300ms' }}
+              className="opacity-0 translate-y-8 transition-all duration-700 flex flex-col items-center gap-6"
+            >
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/"
+                  className="relative group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#D9282D] text-white text-sm font-semibold uppercase tracking-widest hover:bg-[#B81F24] hover:scale-105 transition-all duration-300 shadow-lg shadow-[#D9282D]/25"
+                >
+                  <span>{isTh ? 'เข้าสู่สตูดิโอเดสก์ท็อป' : 'Enter Desktop Studio'}</span>
+                  <i className="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <Link
+                  href="/edit"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#90C9CB] dark:border-[#90C9CB]/40 bg-white/80 dark:bg-[#2B2B2B] text-[#373737] dark:text-[#EAF8F9] text-sm font-semibold hover:border-[#D9282D] transition-all duration-300"
+                >
+                  <i className="fa-solid fa-mobile-screen text-xs text-[#D9282D]" />
+                  <span>{isTh ? 'โหมดมือถือ (/edit)' : 'Mobile Studio'}</span>
+                </Link>
+              </div>
+
+              <div className="flex items-center gap-4 text-[11px] text-[#5A6B6C] dark:text-[#90C9CB]/70 uppercase tracking-widest mt-6 font-mono">
+                <span>{currentTime || '11:11 PM'}</span>
+                <span className="w-px h-3 bg-[#90C9CB]" />
+                <span>BKK, TH • V2.0</span>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Carousel Slide Media & Viewport */}
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-[#f4f4f5] dark:bg-[#09090b] flex items-center justify-center group">
-            <img
-              src={currentSlide.img}
-              alt={currentSlide.title}
-              loading="eager"
-              className="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-[1.01]"
-              onError={(e) => {
-                // Fallback to PNG if WebP is still processing
-                e.currentTarget.src = currentSlide.fallback;
-              }}
-            />
-
-            {/* Left / Right Carousel Controls */}
-            <button
-              type="button"
-              onClick={handlePrevSlide}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-[#18181b]/90 text-[#0c0a09] dark:text-white border border-[#e7e5e4] dark:border-[#27272a] shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all opacity-80 hover:opacity-100"
-              aria-label="Previous Slide"
-            >
-              <i className="fa-solid fa-chevron-left text-xs" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNextSlide}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-[#18181b]/90 text-[#0c0a09] dark:text-white border border-[#e7e5e4] dark:border-[#27272a] shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all opacity-80 hover:opacity-100"
-              aria-label="Next Slide"
-            >
-              <i className="fa-solid fa-chevron-right text-xs" />
-            </button>
+      {/* Mission Section */}
+      <section id="expertise" className="py-28 relative border-t border-[#90C9CB]/35 dark:border-[#90C9CB]/15">
+        <div className="max-w-5xl mx-auto px-6">
+          <div data-reveal className="opacity-0 translate-y-8 transition-all duration-700 max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl leading-tight font-serif text-[#373737] dark:text-[#EAF8F9] mb-8">
+              {isTh
+                ? 'เรียนรู้คำศัพท์จากบริบทจริง ที่คนดูจำได้ตั้งแต่ครั้งแรกที่เห็น'
+                : 'We craft the cinematic context where vocabulary truly sticks.'}
+            </h2>
+            <p className="text-lg md:text-2xl text-[#5A6B6C] dark:text-[#90C9CB] leading-relaxed font-light">
+              {isTh
+                ? 'ลดขั้นตอนตัดต่อที่ยุ่งยาก เหลือเพียงพื้นที่สร้างสรรค์ที่สะอาดตา พร้อม AI และคลิปหนังแท้ในหน้าจอเดียว'
+                : 'Elegance is clarity. We strip away editing friction so your English content resonates immediately.'}
+            </p>
           </div>
 
-          {/* Slide Description & Meta Footer */}
-          <div className="p-6 sm:p-8 bg-white dark:bg-[#18181b] border-t border-[#f0efed] dark:border-[#27272a] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl">
-              <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 tracking-wider">
-                {currentSlide.tag}
-              </span>
-              <h3 className="editorial-display text-xl sm:text-2xl text-[#0c0a09] dark:text-white font-normal">
-                {currentSlide.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#777169] dark:text-[#a8a29e] leading-relaxed">
-                {currentSlide.desc}
-              </p>
+          {/* Platform Strip */}
+          <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-60 dark:opacity-50">
+            <div data-reveal className="opacity-0 translate-y-8 transition-all duration-700 font-bold text-lg md:text-xl tracking-widest">
+              TIKTOK
+            </div>
+            <div
+              data-reveal
+              style={{ transitionDelay: '100ms' }}
+              className="opacity-0 translate-y-8 transition-all duration-700 font-bold text-lg md:text-xl tracking-widest"
+            >
+              REELS
+            </div>
+            <div
+              data-reveal
+              style={{ transitionDelay: '200ms' }}
+              className="opacity-0 translate-y-8 transition-all duration-700 font-bold text-lg md:text-xl tracking-widest"
+            >
+              SHORTS
+            </div>
+            <div
+              data-reveal
+              style={{ transitionDelay: '300ms' }}
+              className="opacity-0 translate-y-8 transition-all duration-700 font-bold text-lg md:text-xl tracking-widest"
+            >
+              CLIP.CAFE
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Parallax 2-Column Signature Cards */}
+      <section id="works" className="py-32 relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-6 relative z-10">
+          <div data-reveal className="opacity-0 translate-y-8 transition-all duration-700 mb-24 text-center">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif text-[#373737] dark:text-[#EAF8F9]">
+              {isTh ? 'ยกระดับ' : 'Define your'} <br />
+              <span className="italic text-[#D9282D]">{isTh ? 'คอนเทนต์สอนภาษา' : 'visual presence'}</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Card 01 — Bloom Red */}
+            <div ref={cardDownRef} className="transition-transform duration-150 will-change-transform">
+              <div
+                data-reveal
+                className="opacity-0 translate-y-8 transition-all duration-700 bg-[#D9282D] text-white rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl hover:shadow-[0_20px_50px_rgba(217,40,45,0.35)] group"
+              >
+                <div className="flex justify-between items-start">
+                  <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+                    <i className="fa-solid fa-wand-magic-sparkles text-white text-lg" />
+                  </div>
+                  <span className="text-white font-mono text-sm border border-white/30 px-3 py-1 rounded-full">01</span>
+                </div>
+
+                <div>
+                  <h3 className="text-3xl md:text-5xl text-white mb-4 leading-tight tracking-tight font-serif">
+                    {isTh ? (
+                      <>
+                        AI 7 ค่าย & <br />คลิปหนังจริง
+                      </>
+                    ) : (
+                      <>
+                        Multi-AI & <br />Cinema Clips
+                      </>
+                    )}
+                  </h3>
+                  <p className="text-white/85 text-base md:text-lg leading-relaxed">
+                    {isTh
+                      ? 'ดึงคลิปภาพยนตร์เสียงภาษาอังกฤษแท้ พร้อม AI วิเคราะห์คำศัพท์ คำอ่านไทย และแต่งประโยคตัวอย่างสั้นกระชับอัตโนมัติ'
+                      : 'Fetch authentic English movie scenes and let 7 leading AI providers craft crisp definitions, Thai phonetics, and example sentences.'}
+                  </p>
+                </div>
+
+                <div className="w-full h-px bg-white/20 mt-6" />
+              </div>
             </div>
 
-            {/* Slide Pagination Dots */}
-            <div className="flex items-center gap-1.5 self-start sm:self-center">
+            {/* Card 02 — Charcoal */}
+            <div ref={cardUpRef} className="md:mt-20 transition-transform duration-150 will-change-transform">
+              <div
+                data-reveal
+                style={{ transitionDelay: '150ms' }}
+                className="opacity-0 translate-y-8 transition-all duration-700 bg-[#373737] dark:bg-[#2B2B2B] text-[#EAF8F9] border border-[#90C9CB]/35 rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl group hover:border-[#D9282D]/60"
+              >
+                <div className="flex justify-between items-start">
+                  <div className="w-12 h-12 rounded-full bg-[#90C9CB]/15 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <i className="fa-solid fa-film text-[#90C9CB] text-lg" />
+                  </div>
+                  <span className="text-[#90C9CB] font-mono text-sm border border-[#90C9CB]/30 px-3 py-1 rounded-full">
+                    02
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-3xl md:text-5xl text-[#EAF8F9] mb-4 leading-tight tracking-tight font-serif">
+                    {isTh ? (
+                      <>
+                        แคนวาสสด & <br />ส่งออก MP4
+                      </>
+                    ) : (
+                      <>
+                        Live Canvas & <br />MP4 Export
+                      </>
+                    )}
+                  </h3>
+                  <p className="text-[#90C9CB] text-base md:text-lg leading-relaxed">
+                    {isTh
+                      ? 'ปรับแต่งฟอนต์ สี เอฟเฟกต์ข้อความ สลับอัตราส่วน 9:16 / 16:9 และเรนเดอร์วิดีโอ MP4 คุณภาพสูงด้วย FFmpeg Engine'
+                      : 'Style typography, switch 9:16 or 16:9 aspect ratios instantly, arrange clip queues, and export crisp MP4 videos via FFmpeg.'}
+                  </p>
+                </div>
+
+                <div className="w-full h-px bg-[#90C9CB]/20 mt-6" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Subtle Dotted Background Pattern */}
+        <div
+          className="absolute inset-0 opacity-20 dark:opacity-15 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(circle, #90C9CB 1px, transparent 1px)',
+            backgroundSize: '36px 36px',
+          }}
+        />
+      </section>
+
+      {/* Studio Showcase Carousel */}
+      <section id="showcase" className="py-24 relative border-t border-[#90C9CB]/35 dark:border-[#90C9CB]/15">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-widest text-[#D9282D] font-semibold">
+                {activeSlide.tag}
+              </span>
+              <h2 className="text-3xl md:text-4xl font-serif text-[#373737] dark:text-[#EAF8F9] mt-2">
+                {activeSlide.title}
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2">
               {slides.map((s, idx) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => setCarouselIndex(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
                     idx === carouselIndex
-                      ? 'w-7 bg-[#0c0a09] dark:bg-white'
-                      : 'w-2 bg-[#d6d3d1] dark:bg-[#3f3f46] hover:bg-[#a1a1aa]'
+                      ? 'w-8 bg-[#D9282D]'
+                      : 'w-2.5 bg-[#90C9CB]/50 hover:bg-[#90C9CB]'
                   }`}
-                  aria-label={`Go to slide ${idx + 1}`}
+                  aria-label={`Slide ${idx + 1}`}
                 />
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Step-by-Step 4 Core Workflow Modules */}
-      <section className="relative z-10 max-w-5xl mx-auto px-6 py-14">
-        <div className="text-center mb-10">
-          <h2 className="editorial-display text-2xl sm:text-4xl font-normal text-[#0c0a09] dark:text-white mb-2">
-            {isTh ? 'วิธีใช้งาน MoovyEng อย่างละเอียดใน 4 ขั้นตอน' : 'How It Works: 4 Step-by-Step Walkthrough'}
-          </h2>
-          <p className="text-xs sm:text-sm text-[#777169] dark:text-[#a8a29e]">
-            {isTh
-              ? 'ตั้งแต่การเชื่อมต่อโมเดล AI จนถึงการบันทึกวิดีโอ MP4 คมชัดพร้อมลง TikTok และ Reels'
-              : 'From connecting your preferred AI engine to rendering high-impact short videos in seconds'}
-          </p>
-        </div>
-
-        <div className="guide-cards-grid grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Step 1 */}
-          <div className="guide-card-detail card-magical p-6 rounded-3xl bg-white/85 dark:bg-[#1c1917]/85 backdrop-blur-md border border-[#e7e5e4] dark:border-[#292524] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="w-9 h-9 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-mono font-bold flex items-center justify-center shadow-xs">
-                01
-              </span>
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e]">
-                AI Provider Setup
-              </span>
+          <div className="bg-white dark:bg-[#2B2B2B] border border-[#90C9CB]/50 dark:border-[#90C9CB]/25 rounded-3xl p-4 sm:p-6 shadow-xl">
+            <div className="rounded-2xl overflow-hidden border border-[#90C9CB]/30 bg-[#EAF8F9]/40 dark:bg-[#1F1F1F]">
+              <img
+                src={activeSlide.img}
+                alt={activeSlide.title}
+                className="w-full h-auto object-cover"
+              />
             </div>
-            <h3 className="text-base font-semibold text-[#0c0a09] dark:text-white">
-              {isTh ? '1. เลือกโมเดล AI & วาง API Key' : '1. Select AI Model & Authenticate Key'}
-            </h3>
-            <p className="text-xs text-[#777169] dark:text-[#a8a29e] leading-relaxed">
-              {isTh
-                ? 'เลือกผู้ให้บริการที่ต้องการ เช่น Google Gemini, OpenAI, Claude หรือ Groq วาง API Key แล้วคลิกปุ่มตรวจเช็ก ระบบจะโหลดลิสต์โมเดลที่ใช้งานได้ให้อัตโนมัติ'
-                : 'Select your preferred vendor (Gemini, OpenAI, Anthropic Claude, Groq). Paste your API Key and verify to unlock real-time prompt generation.'}
-            </p>
-          </div>
-
-          {/* Step 2 */}
-          <div className="guide-card-detail card-magical p-6 rounded-3xl bg-white/85 dark:bg-[#1c1917]/85 backdrop-blur-md border border-[#e7e5e4] dark:border-[#292524] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="w-9 h-9 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-mono font-bold flex items-center justify-center shadow-xs">
-                02
-              </span>
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e]">
-                Vocab & Movie Scraper
-              </span>
-            </div>
-            <h3 className="text-base font-semibold text-[#0c0a09] dark:text-white">
-              {isTh ? '2. พิมพ์คำศัพท์ & ดึงคลิปหนังภาษาอังกฤษ' : '2. Enter Vocabulary & Queue Movie Scenes'}
-            </h3>
-            <p className="text-xs text-[#777169] dark:text-[#a8a29e] leading-relaxed">
-              {isTh
-                ? 'กรอกคำศัพท์ที่ต้องการ หรือกดไอคอนลูกเต๋าเพื่อสุ่มสำนวนยอดฮิต กดปุ่ม "AI วิเคราะห์ & ดึงคลิป" ระบบจะสแกนหาซีนภาพยนตร์ฮอลลีวูดที่มีประโยคตรงกัน พร้อมแต่งประโยคตัวอย่างให้ทันที'
-                : 'Type your word or click the random dice. Our engine queries authentic cinema lines containing that phrase, generating natural collocations and Thai phonetics.'}
-            </p>
-          </div>
-
-          {/* Step 3 */}
-          <div className="guide-card-detail card-magical p-6 rounded-3xl bg-white/85 dark:bg-[#1c1917]/85 backdrop-blur-md border border-[#e7e5e4] dark:border-[#292524] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="w-9 h-9 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-mono font-bold flex items-center justify-center shadow-xs">
-                03
-              </span>
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e]">
-                Visual Layout & Font
-              </span>
-            </div>
-            <h3 className="text-base font-semibold text-[#0c0a09] dark:text-white">
-              {isTh ? '3. ปรับสัดส่วนภาพ สีพื้นหลัง และจัดฟอนต์' : '3. Customize Aspect Ratio & Typography'}
-            </h3>
-            <p className="text-xs text-[#777169] dark:text-[#a8a29e] leading-relaxed">
-              {isTh
-                ? 'เลือกสัดส่วน 9:16 สำหรับแนวตั้ง หรือ 16:9 แนวนอน ปรับสีพื้นหลังผ่าน Color Lab เลือกลายมือหรือฟอนต์มินิมอล และลากวางข้อความบนหน้าพรีวิวได้อย่างอิสระ'
-                : 'Switch between 9:16 vertical and 16:9 widescreen. Refine solid backdrop tones, select playful Thai handwriting fonts, and drag elements on the canvas.'}
-            </p>
-          </div>
-
-          {/* Step 4 */}
-          <div className="guide-card-detail card-magical p-6 rounded-3xl bg-white/85 dark:bg-[#1c1917]/85 backdrop-blur-md border border-[#e7e5e4] dark:border-[#292524] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="w-9 h-9 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-mono font-bold flex items-center justify-center shadow-xs">
-                04
-              </span>
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e]">
-                Direct MP4 Video Export
-              </span>
-            </div>
-            <h3 className="text-base font-semibold text-[#0c0a09] dark:text-white">
-              {isTh ? '4. ส่งออกวิดีโอ MP4 & แคปชั่นพร้อมโพสต์' : '4. Render MP4 & Copy Social Caption'}
-            </h3>
-            <p className="text-xs text-[#777169] dark:text-[#a8a29e] leading-relaxed">
-              {isTh
-                ? 'คลิกปุ่ม Export บนแถบเมนูบนสุด เครื่องยนต์ Python FFmpeg จะคอมไพล์วิดีโอทั้งสไลด์พร้อมเสียงให้ทันที พร้อมล้างไฟล์แคชส่วนเกินออกจากเซิร์ฟเวอร์อัตโนมัติ'
-                : 'Click Export in the top header. The Python FFmpeg media compiler renders your complete card and movie playback into an MP4 file with automatic server cache pruning.'}
+            <p className="mt-5 text-sm sm:text-base text-[#5A6B6C] dark:text-[#90C9CB] leading-relaxed">
+              {activeSlide.desc}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Official Social Channels & Example Output */}
-      <section className="relative z-10 max-w-4xl mx-auto px-6 py-12">
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-amber-500/10 via-amber-400/5 to-transparent border border-amber-500/20 dark:border-amber-400/20 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center mx-auto shadow-md">
-            <i className="fa-solid fa-play text-base" />
-          </div>
-          <h3 className="editorial-display text-2xl sm:text-3xl text-[#0c0a09] dark:text-white font-normal">
-            {isTh ? 'ชมตัวอย่างคลิปวิดีโอที่สร้างจริงบนโซเชียลมีเดีย' : 'Explore Real Video Output on Social Channels'}
-          </h3>
-          <p className="text-xs sm:text-sm text-[#777169] dark:text-[#a8a29e] max-w-xl mx-auto leading-relaxed">
-            {isTh
-              ? 'ติดตามผลงานคลิปวิดีโอสั้นสอนภาษาอังกฤษจากหนังที่เรนเดอร์ผ่านระบบ MoovyEng ได้ที่ช่องทางการของเรา:'
-              : 'View educational video lessons generated directly from this studio on our official channels:'}
-          </p>
+      {/* Giant Typography Editorial Footer */}
+      <footer className="py-20 border-t border-[#90C9CB]/40 dark:border-[#90C9CB]/20 bg-white/60 dark:bg-[#181818] relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+            <div className="w-full md:w-auto">
+              <h2 className="text-[11vw] md:text-[8.5vw] leading-[0.85] tracking-tighter text-[#373737]/10 dark:text-[#EAF8F9]/10 font-bold select-none pointer-events-none font-serif">
+                MOOVYENG.
+              </h2>
+            </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <a
-              href="https://www.tiktok.com/@move0nyoung"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-magical px-5 py-3 rounded-xl bg-[#0c0a09] text-white text-xs font-semibold hover:bg-black transition flex items-center gap-2.5 shadow-md"
-            >
-              <i className="fa-brands fa-tiktok text-sm" />
-              <span>TikTok @move0nyoung</span>
-            </a>
-            <a
-              href="https://www.instagram.com/move0nyoung/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-magical px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-semibold hover:opacity-95 transition flex items-center gap-2.5 shadow-md"
-            >
-              <i className="fa-brands fa-instagram text-sm" />
-              <span>Instagram @move0nyoung</span>
-            </a>
+            <div className="flex flex-col gap-6 md:text-right">
+              <div className="flex flex-wrap md:flex-col gap-4 text-sm text-[#5A6B6C] dark:text-[#90C9CB]">
+                <Link href="/" className="hover:text-[#D9282D] transition-colors">
+                  {isTh ? 'สตูดิโอเดสก์ท็อป' : 'Desktop Studio'}
+                </Link>
+                <Link href="/edit" className="hover:text-[#D9282D] transition-colors">
+                  {isTh ? 'สตูดิโอมือถือ' : 'Mobile Studio'}
+                </Link>
+              </div>
+              <p className="text-xs text-[#5A6B6C]/70 dark:text-[#90C9CB]/60">
+                © {new Date().getFullYear()} MoovyEng Studio. All rights reserved.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Creator Profile & Open Source Learning Showcase */}
-      <footer className="relative z-10 max-w-5xl mx-auto px-6 pt-10 pb-16 border-t border-[#e7e5e4] dark:border-[#292524] flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-        <div className="space-y-1">
-          <div className="flex items-center justify-center sm:justify-start gap-2">
-            <span className="editorial-display text-lg text-[#0c0a09] dark:text-white font-normal">
-              MoovyEng
-            </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e] font-mono">
-              Open Source
-            </span>
-          </div>
-          <p className="text-xs text-[#777169] dark:text-[#a8a29e]">
-            {isTh
-              ? 'พัฒนาโดย Nawapawn เพื่อการศึกษาและสร้างสรรค์คอนเทนต์การเรียนรู้ภาษาอังกฤษ'
-              : 'Crafted with passion by Nawapawn for educational and creative purposes.'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="https://github.com/nawapawn/MoovyEng"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-magical px-4 py-2 rounded-xl bg-white dark:bg-[#1c1917] border border-[#e7e5e4] dark:border-[#292524] text-xs font-semibold text-[#0c0a09] dark:text-white flex items-center gap-2 shadow-2xs"
-          >
-            <i className="fa-brands fa-github text-sm" />
-            <span>{isTh ? 'ศึกษาโค้ดบน GitHub' : 'View GitHub Repo'}</span>
-          </a>
-          <Link
-            href="/"
-            className="btn-magical px-4 py-2 rounded-xl bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] text-xs font-semibold shadow-xs"
-          >
-            <span>{isTh ? 'ไปที่สตูดิโอ' : 'Launch Studio'}</span>
-          </Link>
         </div>
       </footer>
     </div>
