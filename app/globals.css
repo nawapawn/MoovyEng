@@ -811,17 +811,17 @@ body::-webkit-scrollbar,
   box-shadow: 0 10px 20px -5px rgba(0,0,0,0.08);
 }
 .card-effect.active {
-  border-color: #8b5cf6 !important;
-  background-color: #faf5ff !important;
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4) !important;
+  border-color: #D9282D !important;
+  background-color: #EAF8F9 !important;
+  box-shadow: 0 0 0 2px rgba(217, 40, 45, 0.35) !important;
 }
 html.dark .card-effect.active {
-  background-color: #2a1e38 !important;
-  border-color: #a855f7 !important;
+  background-color: #373737 !important;
+  border-color: #D9282D !important;
 }
 
 /* ============================================================
-   CANVA TEXT ANIMATIONS STUDIO (28 ANIMATIONS)
+   TEXT ANIMATIONS STUDIO (28 ANIMATIONS)
    ============================================================ */
 
 /* การ์ดแอนิเมชัน */
@@ -830,18 +830,18 @@ html.dark .card-effect.active {
 }
 .anim-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px -4px rgba(139, 92, 246, 0.15);
-  border-color: #c4b5fd;
+  box-shadow: 0 8px 18px -4px rgba(144, 201, 203, 0.35);
+  border-color: #90C9CB;
 }
 .anim-card.active {
-  border-color: #8c52ff !important;
-  background-color: #f5f3ff !important;
-  box-shadow: 0 0 0 2px rgba(140, 82, 255, 0.35) !important;
+  border-color: #D9282D !important;
+  background-color: #EAF8F9 !important;
+  box-shadow: 0 0 0 2px rgba(217, 40, 45, 0.35) !important;
 }
 html.dark .anim-card.active {
-  border-color: #a855f7 !important;
-  background-color: #2e1065 !important;
-  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35) !important;
+  border-color: #D9282D !important;
+  background-color: #373737 !important;
+  box-shadow: 0 0 0 2px rgba(217, 40, 45, 0.35) !important;
 }
 
 /* 1. หมวดแนะนำ (Text-Specific Animations) */
