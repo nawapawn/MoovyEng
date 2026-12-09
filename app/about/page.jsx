@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useVocab } from '../../context/VocabContext';
 
+const REPO_URL = 'https://github.com/nawapawn/MoovyEng';
+
 export default function AboutLandingPage() {
   const { theme, toggleTheme } = useVocab();
   const [lang, setLang] = useState('th');
@@ -54,81 +56,111 @@ export default function AboutLandingPage() {
       badgeClass: 'bg-[#D9282D] text-white',
       title: isTh ? 'โมเดล AI & API Key' : 'AI Model & API Key',
       desc: isTh
-        ? 'รองรับ AI 7 ค่ายชั้นนำ ตรวจจับคีย์และดึงโมเดลอัตโนมัติ'
-        : '7 leading AI providers with auto key detection & live models.',
+        ? 'รองรับ AI 7 ค่าย (Gemini, OpenAI, Claude, Groq, DeepSeek, Grok, Mistral) ตรวจจับคีย์และดึงโมเดลอัตโนมัติ พร้อมระบบสำรอง Offline'
+        : '7 leading AI providers with auto key detection, live model discovery, and offline fallback.',
     },
     {
       num: '2',
       badgeClass: 'bg-[#90C9CB] text-[#373737]',
-      title: isTh ? 'คำศัพท์และคลิปหนัง' : 'Vocab & Movie Clips',
+      title: isTh ? 'คำศัพท์ คลิปหนัง & จัดรูปแบบ' : 'Vocab, Clips & Typography',
       desc: isTh
-        ? 'ค้นหาคลิปเสียงภาษาอังกฤษแท้ พร้อมแต่งประโยคตัวอย่างจำง่าย'
-        : 'Fetch real English movie scenes and craft memorable examples.',
+        ? 'ดึงคลิปภาพยนตร์เสียงอังกฤษแท้ สร้างคำแปล คำอ่านไทย ไวยากรณ์ ประโยคตัวอย่าง และแต่งฟอนต์ สี เงา แอนิเมชัน'
+        : 'Fetch authentic English movie scenes, generate Thai phonetics & examples, and style fonts, effects, and animations.',
     },
     {
       num: '3',
       badgeClass: 'bg-[#EAF8F9] text-[#373737] border border-[#373737]/30',
-      title: isTh ? 'สัดส่วนภาพ & คิวคลิป' : 'Aspect Ratio & Queue',
+      title: isTh ? 'สัดส่วนภาพ สี & คิวคลิป' : 'Aspect Ratio, Color & Queue',
       desc: isTh
-        ? 'สลับ 9:16 / 16:9 ปรับสีพื้นหลัง และจัดลำดับคิวคลิปต่อเนื่อง'
-        : 'Toggle 9:16 or 16:9, style backdrop colors, and queue clips.',
+        ? 'สลับสัดส่วน 9:16, 4:5, 1:1, 16:9 เลือกสีพื้นหลัง ลากจัดตำแหน่งอิสระ และเรียงคิวคลิปเล่นต่อเนื่อง'
+        : 'Switch 9:16, 4:5, 1:1, or 16:9 instantly, pick backdrop tones, drag freely, and sequence clip queues.',
     },
     {
       num: '4',
       badgeClass: 'bg-[#373737] text-white dark:bg-[#D9282D]',
-      title: isTh ? 'โปรไฟล์ & แคปชั่น' : 'Profile & Caption',
+      title: isTh ? 'โปรไฟล์ แคปชั่น & ส่งออก MP4' : 'Profile, Caption & Export',
       desc: isTh
-        ? 'ตั้งค่าชื่อช่อง สร้างแคปชั่นไวรัล และส่งออกวิดีโอ MP4 ทันที'
-        : 'Customize channel branding, generate captions, and export MP4.',
+        ? 'ตั้งค่าชื่อช่อง รูปโปรไฟล์ สร้างแคปชั่นไวรัลพร้อมแฮชแท็ก และส่งออกภาพนิ่ง PNG หรือวิดีโอ MP4 60fps'
+        : 'Customize channel avatar & handle, craft viral social captions, and export high-res PNG or MP4 videos.',
     },
   ];
 
-  const slides = [
+  const desktopSlides = [
     {
-      id: 'studio_overview',
+      id: 'desktop_light',
       num: '01',
-      tag: isTh ? '01 / ภาพรวมสตูดิโอ' : '01 / STUDIO OVERVIEW',
-      title: isTh ? 'สตูดิโอ 2 คอลัมน์ ออกแบบพร้อมพรีวิวสด' : 'Two-Column Realtime Creative Workspace',
+      tag: isTh ? '01 / เดสก์ท็อปโหมดสว่าง (Light-First)' : '01 / DESKTOP STUDIO (LIGHT)',
+      title: isTh ? 'สตูดิโอ 2 คอลัมน์ ออกแบบพร้อมพรีวิวสด' : 'Two-Column Realtime Creative Studio',
       desc: isTh
-        ? 'จัดวาง Phone Canvas ด้านซ้ายตรึงตำแหน่ง และเครื่องมือ 4 สเต็ปด้านขวาอย่างเป็นระเบียบ เห็นผลลัพธ์ทันทีทุกครั้งที่แก้ไข'
-        : 'Sticky vertical canvas on the left paired with 4 synchronized workflow modules on the right for zero-latency authoring.',
-      img: '/screenshots/hero_studio_1440.png',
+        ? 'หน้าจอหลัก (/) จัดวางแคนวาสพรีวิวมือถือตรึงไว้ด้านซ้าย พร้อมแถบเครื่องมือ 4 ขั้นตอนด้านขวา ค้นหาเครื่องมือ Undo/Redo สลับภาษา TH/EN และสลับธีมได้ทันที'
+        : 'Main workspace (/) pins the live phone preview on the left alongside 4 synchronized workflow cards, quick search, Undo/Redo, TH/EN toggle, and theme switcher.',
+      img: '/screenshots/desktop_studio_light.png',
+    },
+    {
+      id: 'desktop_dark',
+      num: '02',
+      tag: isTh ? '02 / เดสก์ท็อปโหมดมืด (Dark Mode)' : '02 / DESKTOP STUDIO (DARK)',
+      title: isTh ? 'โหมดมืดสบายตา ตัดสีคมชัดทุกจุด' : 'High-Contrast Charcoal Dark Mode',
+      desc: isTh
+        ? 'สลับเป็นโหมดมืดได้จากปุ่มพระจันทร์บน Header ใช้พื้นผิว Charcoal ตัดกับตัวอักษร Ice Blue และไฮไลต์ Bloom Red / Aqua อ่านง่ายไม่แสบตา'
+        : 'Toggle into Dark Mode from the top header — deep Charcoal surfaces paired with crisp Ice Blue typography and Bloom Red / Aqua accents.',
+      img: '/screenshots/desktop_studio_dark.png',
     },
     {
       id: 'step1_ai',
-      num: '02',
-      tag: isTh ? '02 / สมองกล AI 7 ค่าย' : '02 / MULTI-PROVIDER AI',
-      title: isTh ? 'รองรับ Gemini, OpenAI, Claude, Groq และอีกมากมาย' : '7 Leading AI Providers with Auto-Detection',
+      num: '03',
+      tag: isTh ? '03 / ขั้นตอนที่ 1: โมเดล AI & API Key' : '03 / STEP 1: MULTI-PROVIDER AI',
+      title: isTh ? 'เชื่อมต่อ AI 7 ค่าย ตรวจจับคีย์อัตโนมัติ' : '7 AI Providers with Auto Key Detection',
       desc: isTh
-        ? 'วาง API Key แล้วระบบตรวจจับค่ายและดึงรายชื่อโมเดลให้อัตโนมัติ พร้อมระบบสำรองคำศัพท์แบบ Offline เมื่อไม่ใช้คีย์'
-        : 'Paste your API key for instant provider detection and live model discovery, backed by a zero-AI offline vocabulary engine.',
-      img: '/screenshots/section_step1_ai.png',
+        ? 'รองรับ Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek, xAI Grok และ Mistral เพียงวาง API Key ระบบจะตรวจจับค่ายและดึงรายชื่อโมเดลที่ใช้งานได้ให้ทันที'
+        : 'Supports Google Gemini, OpenAI, Claude, Groq, DeepSeek, xAI Grok, and Mistral. Paste any API key for automatic provider detection and live model loading.',
+      img: '/screenshots/feature_step1_ai.png',
     },
     {
       id: 'step2_vocab',
-      num: '03',
-      tag: isTh ? '03 / คลิปภาพยนตร์จริง' : '03 / REAL MOVIE CLIPS',
-      title: isTh ? 'ดึงคลิปเสียงภาษาอังกฤษแท้จากภาพยนตร์ดัง' : 'Verified Cinema Clips & Contextual Sentences',
+      num: '04',
+      tag: isTh ? '04 / ขั้นตอนที่ 2: คำศัพท์ คลิปหนัง & แต่งตัวอักษร' : '04 / STEP 2: VOCAB, CLIPS & TYPOGRAPHY',
+      title: isTh ? 'ดึงคลิปหนังแท้ + แต่งฟอนต์ สี และประโยคตัวอย่าง' : 'Real Movie Clips + Rich Typography Suite',
       desc: isTh
-        ? 'ค้นหาคลิปจากฐานข้อมูลภาพยนตร์จริง เล่นเสียงต้นฉบับแบบเรียลไทม์ พร้อมให้ AI แต่งประโยคตัวอย่างสั้นกระชับจำง่าย'
-        : 'Search authentic movie scenes with original English audio and craft memorable short example sentences directly from the clip.',
-      img: '/screenshots/section_step2_vocab.png',
+        ? 'กรอกคำศัพท์หรือสุ่มสำนวนไวรัล ระบบจะดึงคลิปภาพยนตร์เสียงอังกฤษจริง พร้อมสร้างคำแปล คำอ่านไทย ไวยากรณ์ ประโยคตัวอย่าง 2 แบบ และแถบจัดแต่งฟอนต์/ขนาด/สี/เอฟเฟกต์'
+        : 'Enter any vocabulary or roll viral idioms to fetch real English movie scenes, generate meanings, Thai phonetics, grammar notes, example sentences, and customize fonts/styles.',
+      img: '/screenshots/feature_step2_vocab.png',
     },
     {
       id: 'step3_ratio',
-      num: '04',
-      tag: isTh ? '04 / สัดส่วนภาพ & คิวคลิป' : '04 / RATIO & QUEUE ENGINE',
-      title: isTh ? 'สลับ 9:16 / 16:9 และส่งออกวิดีโอ MP4' : 'Instant Reframe & FFmpeg MP4 Export',
+      num: '05',
+      tag: isTh ? '05 / ขั้นตอนที่ 3: สัดส่วนภาพ สี & คิวคลิป' : '05 / STEP 3: RATIO, BACKDROP & QUEUE',
+      title: isTh ? 'สลับสัดส่วน 9:16 / 16:9 และเรียงคิวคลิปต่อเนื่อง' : 'Instant Aspect Ratio, Backdrop & Clip Queue',
       desc: isTh
-        ? 'เลือกสัดส่วนสำหรับ TikTok, Reels, Shorts หรือ YouTube จัดลำดับคิวคลิปเล่นต่อเนื่อง และเรนเดอร์เป็นไฟล์ MP4 พร้อมโพสต์'
-        : 'Switch seamlessly between 9:16 portrait and 16:9 widescreen, arrange clip queues, and export ready-to-post MP4 videos.',
-      img: '/screenshots/section_step3_ratio.png',
+        ? 'เลือกสัดส่วนวิดีโอสำหรับ TikTok/Reels/Shorts (9:16), IG Feed (4:5), Square (1:1) หรือ YouTube (16:9) ปรับสีพื้นหลัง รีเซ็ตตำแหน่ง และจัดลำดับคิวคลิปเล่นต่อเนื่องได้'
+        : 'Switch between 9:16, 4:5, 1:1, and 16:9 frames, customize backdrop hex colors, manage sequential movie clip queues, and clean temporary media cache.',
+      img: '/screenshots/feature_step3_ratio.png',
+    },
+    {
+      id: 'step4_social',
+      num: '06',
+      tag: isTh ? '06 / ขั้นตอนที่ 4: โปรไฟล์ & แคปชั่นโซเชียล' : '06 / STEP 4: PROFILE & VIRAL CAPTION',
+      title: isTh ? 'ปรับโปรไฟล์ช่อง และสร้างแคปชั่นพร้อมโพสต์' : 'Channel Branding & Social Caption Generator',
+      desc: isTh
+        ? 'อัปโหลดรูปโปรไฟล์หรือใส่ URL ตั้งชื่อ @username ของช่อง เลือกสไตล์แคปชั่น (สายความรู้ / สายบันเทิง) แล้วกดสร้างใหม่หรือคัดลอกไปโพสต์ได้ทันที'
+        : 'Upload a custom avatar, set your channel @handle, switch between educational or viral caption tones, and copy ready-to-post descriptions in one click.',
+      img: '/screenshots/feature_step4_social.png',
+    },
+    {
+      id: 'export_modal',
+      num: '07',
+      tag: isTh ? '07 / หน้าต่างส่งออก (Export Studio)' : '07 / EXPORT STUDIO MODAL',
+      title: isTh ? 'ส่งออกภาพนิ่ง PNG และวิดีโอ MP4 คุณภาพสูง' : 'High-Resolution PNG & FFmpeg MP4 Export',
+      desc: isTh
+        ? 'หน้าต่าง Export รองรับทั้งการบันทึกภาพนิ่งแฟลชการ์ดความละเอียดสูง และการเรนเดอร์วิดีโอ MP4 รวมเสียงคลิปหนังและเลเยอร์ข้อความด้วย Python/FFmpeg Engine'
+        : 'Export crisp flashcard PNG snapshots or render full MP4 videos combining movie audio, backdrop, and typography layers via the FFmpeg engine.',
+      img: '/screenshots/feature_export_modal.png',
     },
   ];
 
-  const activeSlide = slides[carouselIndex];
-  const handlePrevSlide = () => setCarouselIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-  const handleNextSlide = () => setCarouselIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  const activeSlide = desktopSlides[carouselIndex];
+  const handlePrevSlide = () => setCarouselIndex((prev) => (prev === 0 ? desktopSlides.length - 1 : prev - 1));
+  const handleNextSlide = () => setCarouselIndex((prev) => (prev === desktopSlides.length - 1 ? 0 : prev + 1));
 
   return (
     <div className="min-h-screen bg-[#EAF8F9] dark:bg-[#1F1F1F] text-[#373737] dark:text-[#EAF8F9] selection:bg-[#D9282D] selection:text-white transition-colors duration-300 overflow-x-hidden relative">
@@ -146,7 +178,7 @@ export default function AboutLandingPage() {
         style={{ background: 'radial-gradient(circle, #90C9CB 0%, transparent 70%)' }}
       />
 
-      {/* Sticky Unified Navigation (Matches StudioHeader card aesthetic) */}
+      {/* Sticky Unified Navigation */}
       <div className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
         <nav
           id="main-nav"
@@ -168,19 +200,39 @@ export default function AboutLandingPage() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-6">
             <a href="#workflow" className="text-xs font-medium text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] transition">
-              {isTh ? 'ขั้นตอนการทำงาน' : '4-Step Workflow'}
-            </a>
-            <a href="#capabilities" className="text-xs font-medium text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] transition">
-              {isTh ? 'ความสามารถหลัก' : 'Capabilities'}
+              {isTh ? '4 ขั้นตอน' : '4 Steps'}
             </a>
             <a href="#showcase" className="text-xs font-medium text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] transition">
-              {isTh ? 'หน้าจอสตูดิโอ' : 'Studio Showcase'}
+              {isTh ? 'ฟีเจอร์เดสก์ท็อป' : 'Desktop Features'}
+            </a>
+            <a href="#mobile" className="text-xs font-medium text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] transition">
+              {isTh ? 'โหมดมือถือ' : 'Mobile Studio'}
+            </a>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A6B6C] dark:text-[#90C9CB] hover:text-[#D9282D] transition"
+            >
+              <i className="fa-brands fa-github text-sm" />
+              <span>GitHub Repo</span>
             </a>
           </div>
 
           <div className="flex items-center gap-2">
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:hidden w-9 h-9 rounded-full bg-[#EAF8F9] dark:bg-[#373737] text-[#373737] dark:text-[#EAF8F9] border border-[#90C9CB] dark:border-[#90C9CB]/40 hover:border-[#D9282D] flex items-center justify-center transition t-btn-press"
+              title="GitHub Repository"
+              aria-label="GitHub Repository"
+            >
+              <i className="fa-brands fa-github text-sm" />
+            </a>
+
             <button
               type="button"
               onClick={toggleLanguage}
@@ -188,17 +240,6 @@ export default function AboutLandingPage() {
             >
               {lang.toUpperCase()}
             </button>
-
-            <a
-              href="https://github.com/nawapawn/MoovyEng"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full bg-[#EAF8F9] dark:bg-[#373737] text-[#373737] dark:text-[#EAF8F9] border border-[#90C9CB] dark:border-[#90C9CB]/40 hover:border-[#D9282D] hover:text-[#D9282D] flex items-center justify-center transition t-btn-press"
-              title="GitHub Repository"
-              aria-label="GitHub Repository"
-            >
-              <i className="fa-brands fa-github text-sm" />
-            </a>
 
             <button
               type="button"
@@ -221,7 +262,7 @@ export default function AboutLandingPage() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-16 pb-16 sm:pt-24 sm:pb-20 px-6">
+      <section className="relative z-10 pt-14 pb-12 sm:pt-20 sm:pb-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#90C9CB] dark:border-[#90C9CB]/40 bg-white/85 dark:bg-[#2B2B2B] text-[11px] font-semibold tracking-wider uppercase text-[#373737] dark:text-[#90C9CB] mb-6 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#D9282D]" />
@@ -235,10 +276,10 @@ export default function AboutLandingPage() {
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#5A6B6C] dark:text-[#90C9CB] max-w-2xl mx-auto mb-9 leading-relaxed">
+          <p className="text-base sm:text-lg text-[#5A6B6C] dark:text-[#90C9CB] max-w-2xl mx-auto mb-8 leading-relaxed">
             {isTh
-              ? 'เปลี่ยนฉากภาพยนตร์ภาษาอังกฤษจริง ให้กลายเป็นวิดีโอสั้นและแฟลชการ์ดสอนคำศัพท์ระดับมืออาชีพสำหรับ TikTok, Reels และ Shorts ในหน้าจอเดียว'
-              : 'Turn authentic English movie scenes into unforgettable short-form vocabulary videos and flashcards for TikTok, Reels, and Shorts.'}
+              ? 'เปลี่ยนฉากภาพยนตร์ภาษาอังกฤษจริง ให้กลายเป็นวิดีโอสั้นและแฟลชการ์ดสอนคำศัพท์ระดับมืออาชีพสำหรับ TikTok, Reels และ Shorts ครบทั้ง Desktop และ Mobile'
+              : 'Turn authentic English movie scenes into unforgettable short-form vocabulary videos and flashcards for TikTok, Reels, and Shorts — on both Desktop and Mobile.'}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
@@ -257,10 +298,19 @@ export default function AboutLandingPage() {
               <i className="fa-solid fa-mobile-screen text-xs text-[#D9282D]" />
               <span>{isTh ? 'โหมดมือถือ (/edit)' : 'Mobile Studio'}</span>
             </Link>
+
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#373737]/25 dark:border-[#90C9CB]/35 bg-[#373737] dark:bg-[#2B2B2B] text-white dark:text-[#EAF8F9] text-sm font-semibold hover:bg-[#D9282D] hover:border-[#D9282D] transition t-btn-press"
+            >
+              <i className="fa-brands fa-github text-sm" />
+              <span>{isTh ? 'ดูซอร์สโค้ด (GitHub)' : 'View GitHub Repo'}</span>
+            </a>
           </div>
 
-          {/* Platform & Clock Strip */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-widest text-[#5A6B6C] dark:text-[#90C9CB]/80">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-mono uppercase tracking-widest text-[#5A6B6C] dark:text-[#90C9CB]/80">
             <span>TIKTOK</span>
             <span className="text-[#90C9CB]">•</span>
             <span>REELS</span>
@@ -274,17 +324,17 @@ export default function AboutLandingPage() {
         </div>
       </section>
 
-      {/* Unified 4-Step Workflow Strip (Directly mirrors Studio 1-2-3-4 cards) */}
-      <section id="workflow" className="relative z-10 py-14 px-6">
+      {/* Unified 4-Step Workflow Strip */}
+      <section id="workflow" className="relative z-10 py-10 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
+          <div className="text-center mb-8">
             <h2 className="editorial-display text-3xl sm:text-4xl text-[#373737] dark:text-[#EAF8F9]">
               {isTh ? '4 ขั้นตอนจบในหน้าจอเดียว' : '4 Synchronized Studio Steps'}
             </h2>
             <p className="text-sm text-[#5A6B6C] dark:text-[#90C9CB] mt-2">
               {isTh
-                ? 'ออกแบบให้ระบบสีและลำดับการทำงานเชื่อมโยงกับหน้าสตูดิโอจริง 100%'
-                : 'Every card mirrors the exact workflow and color hierarchy of the live Studio.'}
+                ? 'ลำดับการทำงานและระบบสีเชื่อมโยงกับหน้าสตูดิโอจริงทั้งโหมดสว่างและโหมดมืด'
+                : 'Workflow order and color coding match the live Studio across Light and Dark modes.'}
             </p>
           </div>
 
@@ -309,67 +359,11 @@ export default function AboutLandingPage() {
         </div>
       </section>
 
-      {/* 2-Column Signature Cards (Bloom Red & Charcoal) */}
-      <section id="capabilities" className="relative z-10 py-14 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="editorial-display text-3xl sm:text-5xl text-[#373737] dark:text-[#EAF8F9]">
-              {isTh ? 'ยกระดับ' : 'Define your'}{' '}
-              <span className="italic text-[#D9282D]">{isTh ? 'คอนเทนต์สอนภาษา' : 'visual presence'}</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card 01 — Bloom Red */}
-            <div className="bg-[#D9282D] text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between min-h-[340px] shadow-xl hover:shadow-[0_18px_40px_rgba(217,40,45,0.28)] transition-all group">
-              <div className="flex justify-between items-start">
-                <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center group-hover:rotate-12 transition-transform">
-                  <i className="fa-solid fa-wand-magic-sparkles text-white text-base" />
-                </div>
-                <span className="text-white font-mono text-xs border border-white/30 px-3 py-1 rounded-full">01</span>
-              </div>
-
-              <div className="mt-8">
-                <h3 className="editorial-display text-3xl sm:text-4xl text-white mb-3 leading-tight">
-                  {isTh ? 'AI 7 ค่าย & คลิปหนังจริง' : 'Multi-AI & Cinema Clips'}
-                </h3>
-                <p className="text-white/85 text-sm sm:text-base leading-relaxed">
-                  {isTh
-                    ? 'ดึงคลิปภาพยนตร์เสียงภาษาอังกฤษแท้ พร้อม AI วิเคราะห์คำศัพท์ คำอ่านไทย และแต่งประโยคตัวอย่างสั้นกระชับอัตโนมัติ'
-                    : 'Fetch authentic English movie scenes and let 7 leading AI providers craft crisp definitions, Thai phonetics, and example sentences.'}
-                </p>
-              </div>
-            </div>
-
-            {/* Card 02 — Charcoal */}
-            <div className="bg-[#373737] dark:bg-[#2B2B2B] text-[#EAF8F9] border border-[#90C9CB]/40 rounded-3xl p-8 sm:p-10 flex flex-col justify-between min-h-[340px] shadow-xl hover:border-[#D9282D]/60 transition-all group">
-              <div className="flex justify-between items-start">
-                <div className="w-11 h-11 rounded-full bg-[#90C9CB]/15 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <i className="fa-solid fa-film text-[#90C9CB] text-base" />
-                </div>
-                <span className="text-[#90C9CB] font-mono text-xs border border-[#90C9CB]/35 px-3 py-1 rounded-full">02</span>
-              </div>
-
-              <div className="mt-8">
-                <h3 className="editorial-display text-3xl sm:text-4xl text-[#EAF8F9] mb-3 leading-tight">
-                  {isTh ? 'แคนวาสสด & ส่งออก MP4' : 'Live Canvas & MP4 Export'}
-                </h3>
-                <p className="text-[#90C9CB] text-sm sm:text-base leading-relaxed">
-                  {isTh
-                    ? 'ปรับแต่งฟอนต์ สี เอฟเฟกต์ข้อความ สลับอัตราส่วน 9:16 / 16:9 และเรนเดอร์วิดีโอ MP4 คุณภาพสูงด้วย FFmpeg Engine'
-                    : 'Style typography, switch 9:16 or 16:9 aspect ratios instantly, arrange clip queues, and export crisp MP4 videos via FFmpeg.'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Studio Showcase */}
-      <section id="showcase" className="relative z-10 py-14 px-6">
-        <div className="max-w-5xl mx-auto">
+      {/* Interactive Desktop Showcase (All 7 Live Captures) */}
+      <section id="showcase" className="relative z-10 py-12 px-6">
+        <div className="max-w-6xl mx-auto">
           <div className="bg-white dark:bg-[#2B2B2B] border border-[#90C9CB]/50 dark:border-[#90C9CB]/25 rounded-3xl p-5 sm:p-7 shadow-[0_8px_30px_rgba(55,55,55,0.06)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#D9282D] font-bold">
                   {activeSlide.tag}
@@ -379,13 +373,13 @@ export default function AboutLandingPage() {
                 </h2>
               </div>
 
-              <div className="flex items-center gap-1.5">
-                {slides.map((s, idx) => (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {desktopSlides.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => setCarouselIndex(idx)}
-                    className={`px-3 py-1 rounded-full text-xs font-mono font-semibold transition ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono font-semibold transition ${
                       idx === carouselIndex
                         ? 'bg-[#D9282D] text-white'
                         : 'bg-[#EAF8F9] dark:bg-[#373737] text-[#373737] dark:text-[#90C9CB] border border-[#90C9CB]/50 hover:border-[#D9282D]'
@@ -413,11 +407,151 @@ export default function AboutLandingPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#90C9CB]/40 bg-[#EAF8F9]/50 dark:bg-[#1F1F1F]">
-              <img src={activeSlide.img} alt={activeSlide.title} className="w-full h-auto object-cover" />
+            <div className="rounded-2xl overflow-hidden border border-[#90C9CB]/40 bg-[#EAF8F9]/50 dark:bg-[#1F1F1F] flex justify-center">
+              <img
+                src={activeSlide.img}
+                alt={activeSlide.title}
+                className="w-full max-h-[620px] object-contain"
+              />
             </div>
 
             <p className="mt-4 text-sm text-[#5A6B6C] dark:text-[#90C9CB] leading-relaxed">{activeSlide.desc}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile Experience & Live Phone Canvas Section */}
+      <section id="mobile" className="relative z-10 py-12 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#D9282D] font-bold">
+              {isTh ? 'MOBILE & LIVE CANVAS' : 'MOBILE & LIVE CANVAS'}
+            </span>
+            <h2 className="editorial-display text-3xl sm:text-5xl text-[#373737] dark:text-[#EAF8F9] mt-1">
+              {isTh ? 'ใช้งานลื่นไหลทั้ง' : 'Crafted for'}{' '}
+              <span className="italic text-[#D9282D]">{isTh ? 'มือถือและพรีวิวสด' : 'Mobile & Live Canvas'}</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Phone Canvas Close-up */}
+            <div className="bg-white dark:bg-[#2B2B2B] border border-[#90C9CB]/50 dark:border-[#90C9CB]/25 rounded-3xl p-5 shadow-md flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#D9282D] font-bold mb-1">
+                {isTh ? 'LIVE PHONE CANVAS' : 'LIVE PHONE CANVAS'}
+              </span>
+              <h3 className="font-semibold text-base text-[#373737] dark:text-[#EAF8F9] mb-2">
+                {isTh ? 'พรีวิวการ์ดคำศัพท์แบบเรียลไทม์' : 'Interactive Draggable Preview'}
+              </h3>
+              <p className="text-xs text-[#5A6B6C] dark:text-[#90C9CB] mb-4 leading-relaxed">
+                {isTh
+                  ? 'ลากจัดวางทุกองค์ประกอบบนหน้าจอได้อย่างอิสระ พร้อมเส้นไกด์ระยะ เล่นคลิปหนังจริง และปุ่มรีเซ็ตตำแหน่ง'
+                  : 'Drag and arrange every text block freely with distance guides, live movie playback, and instant position reset.'}
+              </p>
+              <div className="mt-auto rounded-2xl overflow-hidden border border-[#90C9CB]/40 bg-[#EAF8F9]/50 dark:bg-[#1F1F1F] flex justify-center p-2">
+                <img
+                  src="/screenshots/feature_phone_canvas.png"
+                  alt="Live Phone Canvas"
+                  className="max-h-[420px] w-auto object-contain rounded-xl"
+                />
+              </div>
+            </div>
+
+            {/* Mobile Preview (/) */}
+            <div className="bg-white dark:bg-[#2B2B2B] border border-[#90C9CB]/50 dark:border-[#90C9CB]/25 rounded-3xl p-5 shadow-md flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#D9282D] font-bold mb-1">
+                {isTh ? 'MOBILE PREVIEW (/)' : 'MOBILE PREVIEW (/)'}
+              </span>
+              <h3 className="font-semibold text-base text-[#373737] dark:text-[#EAF8F9] mb-2">
+                {isTh ? 'หน้าพรีวิวเต็มจอบนสมาร์ตโฟน' : 'Fullscreen Mobile Preview'}
+              </h3>
+              <p className="text-xs text-[#5A6B6C] dark:text-[#90C9CB] mb-4 leading-relaxed">
+                {isTh
+                  ? 'เมื่อเปิดบนมือถือ หน้าแรกจะแสดงแคนวาสวิดีโอเต็มจอให้เช็กความสวยงามก่อนโพสต์ พร้อมปุ่มสลับเข้าโหมดแก้ไขทันที'
+                  : 'On mobile screens, the home view renders the video canvas fullscreen with a direct button to open the touch editor.'}
+              </p>
+              <div className="mt-auto rounded-2xl overflow-hidden border border-[#90C9CB]/40 bg-[#EAF8F9]/50 dark:bg-[#1F1F1F] flex justify-center p-2">
+                <img
+                  src="/screenshots/mobile_preview.png"
+                  alt="Mobile Preview"
+                  className="max-h-[420px] w-auto object-contain rounded-xl"
+                />
+              </div>
+            </div>
+
+            {/* Mobile Editor (/edit) */}
+            <div className="bg-white dark:bg-[#2B2B2B] border border-[#90C9CB]/50 dark:border-[#90C9CB]/25 rounded-3xl p-5 shadow-md flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#D9282D] font-bold mb-1">
+                {isTh ? 'MOBILE STUDIO (/edit)' : 'MOBILE STUDIO (/edit)'}
+              </span>
+              <h3 className="font-semibold text-base text-[#373737] dark:text-[#EAF8F9] mb-2">
+                {isTh ? 'สตูดิโอแก้ไขสำหรับนิ้วโป้งโดยเฉพาะ' : 'Thumb-Friendly Mobile Editor'}
+              </h3>
+              <p className="text-xs text-[#5A6B6C] dark:text-[#90C9CB] mb-4 leading-relaxed">
+                {isTh
+                  ? 'แถบเมนูด้านล่าง (Bottom Nav) รวมปุ่มข้าม Step 1–4, Undo/Redo, สลับธีม, สลับภาษา และ Export วิดีโอไว้ในระยะนิ้วโป้ง'
+                  : 'Floating bottom navigation packs Step 1–4 jumps, Undo/Redo, theme & language toggles, and direct MP4 export.'}
+              </p>
+              <div className="mt-auto rounded-2xl overflow-hidden border border-[#90C9CB]/40 bg-[#EAF8F9]/50 dark:bg-[#1F1F1F] flex justify-center p-2">
+                <img
+                  src="/screenshots/mobile_editor.png"
+                  alt="Mobile Editor"
+                  className="max-h-[420px] w-auto object-contain rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2-Column Signature Cards (Bloom Red & Charcoal) */}
+      <section className="relative z-10 py-12 px-6">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-[#D9282D] text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between min-h-[300px] shadow-xl">
+            <div className="flex justify-between items-start">
+              <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
+                <i className="fa-solid fa-wand-magic-sparkles text-white text-base" />
+              </div>
+              <span className="text-white font-mono text-xs border border-white/30 px-3 py-1 rounded-full">01</span>
+            </div>
+            <div className="mt-8">
+              <h3 className="editorial-display text-3xl text-white mb-3 leading-tight">
+                {isTh ? 'AI 7 ค่าย & คลิปหนังจริง' : 'Multi-AI & Cinema Clips'}
+              </h3>
+              <p className="text-white/85 text-sm sm:text-base leading-relaxed">
+                {isTh
+                  ? 'ดึงคลิปภาพยนตร์เสียงภาษาอังกฤษแท้ พร้อม AI วิเคราะห์คำศัพท์ คำอ่านไทย และแต่งประโยคตัวอย่างสั้นกระชับอัตโนมัติ'
+                  : 'Fetch authentic English movie scenes and let 7 leading AI providers craft crisp definitions, Thai phonetics, and example sentences.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-[#373737] dark:bg-[#2B2B2B] text-[#EAF8F9] border border-[#90C9CB]/40 rounded-3xl p-8 sm:p-10 flex flex-col justify-between min-h-[300px] shadow-xl">
+            <div className="flex justify-between items-start">
+              <div className="w-11 h-11 rounded-full bg-[#90C9CB]/15 flex items-center justify-center">
+                <i className="fa-brands fa-github text-[#90C9CB] text-lg" />
+              </div>
+              <span className="text-[#90C9CB] font-mono text-xs border border-[#90C9CB]/35 px-3 py-1 rounded-full">02</span>
+            </div>
+            <div className="mt-8">
+              <h3 className="editorial-display text-3xl text-[#EAF8F9] mb-3 leading-tight">
+                {isTh ? 'โอเพนซอร์ส & พร้อมรันเองได้' : 'Open Source & Self-Hostable'}
+              </h3>
+              <p className="text-[#90C9CB] text-sm sm:text-base leading-relaxed mb-5">
+                {isTh
+                  ? 'ดูซอร์สโค้ดทั้งหมด คู่มือการติดตั้ง Docker / Railway และระบบ Python FFmpeg Engine ได้ที่ GitHub Repository'
+                  : 'Explore the full Next.js, Node Media Proxy, and Python FFmpeg Video Engine source code on GitHub.'}
+              </p>
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D9282D] text-white text-xs font-semibold hover:bg-[#B81F24] transition t-btn-press"
+              >
+                <i className="fa-brands fa-github text-sm" />
+                <span>github.com/nawapawn/MoovyEng</span>
+                <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -432,7 +566,7 @@ export default function AboutLandingPage() {
           </div>
 
           <div className="flex flex-col md:items-end gap-3">
-            <div className="flex items-center gap-5 text-xs font-semibold text-[#5A6B6C] dark:text-[#90C9CB]">
+            <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#5A6B6C] dark:text-[#90C9CB]">
               <Link href="/" className="hover:text-[#D9282D] transition">
                 {isTh ? 'สตูดิโอเดสก์ท็อป' : 'Desktop Studio'}
               </Link>
@@ -440,7 +574,7 @@ export default function AboutLandingPage() {
                 {isTh ? 'สตูดิโอมือถือ' : 'Mobile Studio'}
               </Link>
               <a
-                href="https://github.com/nawapawn/MoovyEng"
+                href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#D9282D] transition"
