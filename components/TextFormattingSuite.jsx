@@ -244,16 +244,16 @@ export default function TextFormattingSuite({ compact = false }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveFormatTarget(tab.id)}
-                className={`px-2.5 py-1 rounded-xl text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 flex-shrink-0 t-btn-press ${
+                className={`px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 flex-shrink-0 t-btn-press ${
                   isSelected
-                    ? 'bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] shadow-2xs font-semibold'
-                    : 'bg-white dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e] hover:text-[#0c0a09] dark:hover:text-white border border-[#e7e5e4] dark:border-[#38332e]'
+                    ? 'bg-[var(--brand-ink)] dark:bg-[#EFEFEF] text-white dark:text-[#0A0A0A] border border-[var(--brand-ink)]'
+                    : 'bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-default)]'
                 }`}
               >
                 <i className={`fa-solid ${tab.icon} text-[10px]`} />
                 <span>{lang === 'th' ? tab.labelTh : tab.labelEn}</span>
                 {hasCustomStyle && (
-                  <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-400' : 'bg-sky-500'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[var(--brand-lime)]' : 'bg-[var(--brand-orange)]'}`} />
                 )}
               </button>
             );

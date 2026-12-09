@@ -5,6 +5,7 @@ import { useVocab } from '../context/VocabContext';
 import TextFormattingSuite from './TextFormattingSuite';
 import MovieClipGrid from './tools/MovieClipGrid';
 import VocabFieldInputs from './tools/VocabFieldInputs';
+import { DoodleScribble } from './doodles/Doodles';
 
 export default function ToolStep2Vocab() {
   const {
@@ -60,26 +61,27 @@ export default function ToolStep2Vocab() {
     <section
       id="tool-sec-vocab"
       data-tool-keywords="2 vocabulary clips word translate phonetic meaning grammar examples formatting คำศัพท์ คลิปหนัง แปล ประโยค รูปแบบอักษร"
-      className={`tool-section-card card-magical relative z-20 bg-white dark:bg-[#1c1917] border border-[#e7e5e4] dark:border-[#292524] rounded-2xl p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)] ${
+      className={`tool-section-card card-magical relative z-20 rounded-2xl p-4 ${
         isCollapsed ? 'is-collapsed' : ''
       }`}
     >
       {/* Header */}
       <div
-        className="tool-card-header flex items-center justify-between mb-3 pb-2 border-b border-[#f0efed] dark:border-[#292524] cursor-pointer select-none"
+        className="tool-card-header flex items-center justify-between mb-3 pb-2.5 border-b border-[var(--border-subtle)] cursor-pointer select-none"
         onClick={() => toggleToolCard('tool-sec-vocab')}
       >
-        <div className="flex items-center space-x-2 text-[#0c0a09] dark:text-white font-semibold text-sm">
-          <span className="w-5 h-5 rounded-full bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] flex items-center justify-center text-[10px] font-mono">
+        <div className="flex items-center space-x-2.5 text-[var(--text-primary)] font-bold text-sm">
+          <span className="w-6 h-6 rounded-lg bg-[var(--brand-mint)] text-[#0A0A0A] border border-[#0A0A0A] shadow-[1.5px_1.5px_0px_#0A0A0A] flex items-center justify-center text-[11px] font-mono font-bold">
             2
           </span>
           <span>{lang === 'th' ? '2. คำศัพท์และคลิปหนัง' : '2. Vocabulary & Clips'}</span>
+          <DoodleScribble className="w-10 h-3.5 hidden sm:block" color="var(--brand-violet)" />
         </div>
         <div className="flex items-center gap-1.5">
           {clipCount > 0 && (
             <span
               id="clip-source-indicator"
-              className="text-[10px] px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#0c0a09] dark:text-white font-semibold uppercase tracking-wider"
+              className="text-[10px] px-2.5 py-0.5 rounded-full bg-[var(--brand-mint)]/20 border border-[var(--brand-mint)]/50 text-[var(--text-primary)] font-bold uppercase tracking-wider"
             >
               {clipCount} {lang === 'th' ? 'คลิป' : 'CLIPS'}
             </span>
@@ -92,7 +94,7 @@ export default function ToolStep2Vocab() {
               e.stopPropagation();
               clearVocabData();
             }}
-            className="w-6 h-6 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[#777169] hover:text-rose-500 dark:text-[#a8a29e] dark:hover:text-rose-400 flex items-center justify-center transition t-btn-press"
+            className="w-6 h-6 rounded-full hover:bg-[var(--brand-orange)]/10 text-[var(--text-muted)] hover:text-[var(--brand-orange)] flex items-center justify-center transition t-btn-press"
             title={lang === 'th' ? 'ล้างข้อมูลคำศัพท์ (Clear Vocab)' : 'Clear Vocab Data'}
             aria-label="Clear Vocab"
           >
@@ -100,7 +102,7 @@ export default function ToolStep2Vocab() {
           </button>
           <button
             type="button"
-            className="w-6 h-6 rounded-full hover:bg-[#f0efed] dark:hover:bg-[#292524] text-[#777169] hover:text-[#0c0a09] dark:hover:text-white flex items-center justify-center transition"
+            className="w-6 h-6 rounded-full hover:bg-[var(--bg-surface-muted)] text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center justify-center transition"
             title={lang === 'th' ? 'ย่อ / ขยาย' : 'Collapse / Expand'}
           >
             <i className="fa-solid fa-chevron-down text-[10px] tool-collapse-chevron" />
@@ -135,7 +137,7 @@ export default function ToolStep2Vocab() {
           />
 
           {/* Vocabulary & Short Examples Form */}
-          <div className="pt-2 border-t border-[#f0efed] dark:border-[#292524] space-y-3">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-3">
             {/* Canva Text Formatting Suite */}
             <TextFormattingSuite />
 

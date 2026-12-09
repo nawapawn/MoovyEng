@@ -41,10 +41,10 @@ export default function MovieClipCard({ clip, seqIdx, isSelected, onToggle }) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
-      className={`relative aspect-[3/2] rounded-xl overflow-hidden border-2 cursor-pointer transition select-none ${
+      className={`relative aspect-[3/2] rounded-xl overflow-hidden border-2 cursor-pointer transition-all duration-200 select-none ${
         isSelected
-          ? 'border-[#0c0a09] dark:border-white ring-2 ring-[#0c0a09]/20 shadow-xs'
-          : 'border-[#e7e5e4] dark:border-[#44403c] opacity-90 hover:opacity-100 hover:shadow-md'
+          ? 'border-[var(--brand-orange)] ring-2 ring-[var(--brand-orange)]/25 shadow-sm'
+          : 'border-[var(--border-subtle)] opacity-95 hover:opacity-100 hover:border-[var(--border-strong)] hover:shadow-md'
       }`}
     >
       {/* Video Preview on Hover / Touch-Hold */}
@@ -62,17 +62,17 @@ export default function MovieClipCard({ clip, seqIdx, isSelected, onToggle }) {
       )}
 
       {/* Card Info Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-between p-2 pointer-events-none z-20">
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/30 to-transparent flex flex-col justify-between p-2 pointer-events-none z-20">
         <div className="flex justify-between items-start gap-1">
           <div className="flex items-center gap-1 flex-wrap">
             {isPreviewing ? (
-              <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500 text-white font-semibold flex items-center gap-1 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--brand-mint)] text-[#0A0A0A] font-bold flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] animate-ping" />
                 Preview
               </span>
             ) : null}
             {clip.duration && (
-              <span className="text-[9px] px-1.5 py-0.5 rounded bg-black/60 text-white font-mono font-medium">
+              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#0A0A0A]/75 text-white font-mono font-semibold">
                 {clip.duration}
               </span>
             )}
@@ -80,8 +80,8 @@ export default function MovieClipCard({ clip, seqIdx, isSelected, onToggle }) {
           <div
             className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[9px] font-bold ${
               isSelected
-                ? 'bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] ring-1 ring-white/50'
-                : 'bg-black/60 text-white'
+                ? 'bg-[var(--brand-orange)] text-white ring-2 ring-white'
+                : 'bg-[#0A0A0A]/70 text-white'
             }`}
           >
             {isSelected ? seqIdx + 1 : <i className="fa-solid fa-plus text-[9px]" />}
@@ -90,12 +90,12 @@ export default function MovieClipCard({ clip, seqIdx, isSelected, onToggle }) {
         <div className="text-left space-y-0.5">
           <p className="text-[10px] font-semibold text-white truncate drop-shadow-sm">{clip.title}</p>
           {clip.quote && (
-            <p className="text-[8.5px] text-amber-200/95 truncate italic" title={clip.quote}>
+            <p className="text-[8.5px] text-[var(--brand-yellow)] truncate italic" title={clip.quote}>
               {clip.quote}
             </p>
           )}
           {clip.quoteTh && (
-            <p className="text-[8.5px] text-emerald-200/95 truncate font-medium" title={clip.quoteTh}>
+            <p className="text-[8.5px] text-[var(--brand-mint)] truncate font-medium" title={clip.quoteTh}>
               ({clip.quoteTh})
             </p>
           )}

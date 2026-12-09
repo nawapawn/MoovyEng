@@ -48,7 +48,7 @@ export default function MovieClipGrid({
       {/* Step 1 User Input: Target Vocabulary + Thai Translation */}
       <div className="space-y-2.5 pb-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-[#0c0a09] dark:text-white shrink-0">
+          <span className="text-[11px] font-semibold text-[var(--text-primary)] shrink-0">
             {lang === 'th' ? 'ขั้นตอนที่ 1: กรอกคำศัพท์ + คำแปลไทยที่ต้องการ' : 'Step 1: Enter Vocabulary & Intended Thai Meaning'}
           </span>
           <div className="flex items-center flex-wrap sm:flex-nowrap gap-1.5 self-start sm:self-auto max-w-full">
@@ -57,14 +57,14 @@ export default function MovieClipGrid({
               type="button"
               onClick={randomWordWithAi}
               id="btn-random-word"
-              className="w-7 h-7 sm:w-8 sm:h-8 bg-white dark:bg-[#292524] hover:bg-[#e7e5e4] text-[#0c0a09] dark:text-white border border-[#d6d3d1] dark:border-[#44403c] rounded-full transition flex items-center justify-center shrink-0 t-btn-press"
+              className="w-7 h-7 sm:w-8 sm:h-8 bg-[var(--bg-surface-subtle)] hover:bg-[var(--brand-yellow)] text-[var(--text-primary)] hover:text-[#0A0A0A] border border-[var(--border-default)] rounded-full transition flex items-center justify-center shrink-0 t-btn-press"
               title={lang === 'th' ? 'สุ่มคำศัพท์ภาษาอังกฤษ' : 'Random Word via AI'}
               aria-label="Random Word"
             >
-              <i id="random-dice-icon" className="fa-solid fa-dice text-[11px] sm:text-xs text-[#0c0a09] dark:text-amber-300" />
+              <i id="random-dice-icon" className="fa-solid fa-dice text-[11px] sm:text-xs" />
             </button>
 
-            {/* AI Generate Wand (Process Word + Thai Meaning -> Match Clips -> Extract Pattern & Sentences -> SEO Caption) */}
+            {/* Primary Action: AI Analyze & Fetch — Vibrant Orange (#F44E2B) */}
             <button
               type="button"
               id="btn-ai-process-vocab"
@@ -75,11 +75,11 @@ export default function MovieClipGrid({
                   generateAiContent(word, meaning);
                 }
               }}
-              className="btn-magical px-2.5 sm:px-3.5 h-7 sm:h-8 bg-[#0c0a09] dark:bg-white hover:bg-[#292524] text-white dark:text-[#0c0a09] rounded-full shadow-sm flex items-center gap-1 sm:gap-1.5 shrink-0 text-[11px] sm:text-xs font-semibold whitespace-nowrap"
+              className="btn-ink-outline px-3 sm:px-3.5 h-7 sm:h-8 bg-[var(--brand-orange)] hover:bg-[var(--action-primary-hover)] text-white rounded-full flex items-center gap-1.5 shrink-0 text-[11px] sm:text-xs font-bold whitespace-nowrap"
               title={lang === 'th' ? 'เสกสรรคำแปล ดึงคลิปหนังแท้ และแต่งประโยคเสร็จสรรพ' : 'Analyze Meaning, Match Clips & Generate Pattern Sentences'}
               aria-label="Search Clips & Translate"
             >
-              <i className="fa-solid fa-wand-magic-sparkles text-[10px] sm:text-[11px] text-amber-300 dark:text-amber-500" />
+              <i className="fa-solid fa-wand-magic-sparkles text-[10px] sm:text-[11px] text-[var(--brand-yellow)]" />
               <span>{lang === 'th' ? 'AI วิเคราะห์ & ดึงคลิป' : 'AI Analyze & Fetch'}</span>
             </button>
 
@@ -87,7 +87,7 @@ export default function MovieClipGrid({
             <button
               type="button"
               onClick={() => searchClips(word, true)}
-              className="w-7 h-7 sm:w-8 sm:h-8 bg-white dark:bg-[#292524] hover:bg-[#f0efed] text-[#0c0a09] dark:text-white border border-[#d6d3d1] dark:border-[#44403c] rounded-full transition flex items-center justify-center shrink-0 t-btn-press"
+              className="w-7 h-7 sm:w-8 sm:h-8 bg-[var(--bg-surface-subtle)] hover:bg-[var(--brand-mint)] text-[var(--text-primary)] hover:text-[#0A0A0A] border border-[var(--border-default)] rounded-full transition flex items-center justify-center shrink-0 t-btn-press"
               title={lang === 'th' ? 'ค้นหาคลิปหนังอย่างเดียว' : 'Search Clips Only'}
               aria-label="Search Clips Only"
             >
@@ -248,12 +248,12 @@ export default function MovieClipGrid({
         <input type="hidden" id="clip-query" value={word} />
       </div>
 
-      {/* Loading Indicator with Magical Shimmer */}
+      {/* Loading Indicator */}
       {isLoading && (
-        <div id="ai-loading" className="relative overflow-hidden p-3 bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-amber-500/10 dark:from-amber-400/10 dark:via-zinc-800 dark:to-amber-400/10 border border-amber-500/30 dark:border-amber-400/30 rounded-xl text-center shadow-xs">
+        <div id="ai-loading" className="relative overflow-hidden p-3 bg-[var(--brand-yellow)]/20 border border-[var(--brand-yellow)] rounded-xl text-center">
           <div className="absolute inset-0 shimmer-magic pointer-events-none" />
-          <div className="relative z-10 flex items-center justify-center space-x-2 text-[#0c0a09] dark:text-[#f5f5f4] text-xs font-semibold">
-            <i className="fa-solid fa-wand-magic-sparkles text-amber-500 animate-pulse" />
+          <div className="relative z-10 flex items-center justify-center space-x-2 text-[var(--text-primary)] text-xs font-bold">
+            <i className="fa-solid fa-wand-magic-sparkles text-[var(--brand-orange)] animate-pulse" />
             <span id="ai-loading-text">
               {loadingText || (lang === 'th' ? 'กำลังร่ายมนตร์ค้นหาคลิปและจัดคำศัพท์...' : 'Summoning authentic cinema clips & nuances...')}
             </span>

@@ -71,29 +71,29 @@ export default function ElevenLabsDropdown({
         onClick={() => !disabled && setIsOpen(!isOpen)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        className={`w-full h-9 px-3 bg-white dark:bg-[#1a1715] hover:bg-[#fafaf9] dark:hover:bg-[#23201d] border border-[#e7e5e4] dark:border-[#38332e] hover:border-[#d6d3d1] dark:hover:border-[#4d4740] rounded-xl flex items-center justify-between gap-2 shadow-2xs transition-all duration-150 outline-none focus:ring-2 focus:ring-[#0c0a09]/10 dark:focus:ring-white/10 ${
+        className={`w-full h-9 px-3 bg-[var(--input-bg)] hover:bg-[var(--bg-surface-subtle)] border border-[var(--input-border)] hover:border-[var(--border-strong)] rounded-xl flex items-center justify-between gap-2 transition-all duration-150 outline-none focus:ring-2 focus:ring-[var(--brand-ink)]/10 dark:focus:ring-white/15 ${
           disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-        } ${isOpen ? 'ring-2 ring-[#0c0a09]/15 dark:ring-white/15 border-[#0c0a09]/30 dark:border-white/30' : ''} ${triggerClassName}`}
+        } ${isOpen ? 'ring-2 ring-[var(--brand-orange)]/25 border-[var(--border-strong)]' : ''} ${triggerClassName}`}
       >
-        <span className="text-xs font-medium text-[#0c0a09] dark:text-[#f5f5f4] truncate">
+        <span className="text-xs font-medium text-[var(--text-primary)] truncate">
           {displayLabel}
         </span>
         <i
-          className={`fa-solid fa-chevron-down text-[10px] text-[#a8a29e] dark:text-[#78716c] transition-transform duration-200 flex-shrink-0 ${
-            isOpen ? 'rotate-180 text-[#0c0a09] dark:text-white' : ''
+          className={`fa-solid fa-chevron-down text-[10px] text-[var(--text-muted)] transition-transform duration-200 flex-shrink-0 ${
+            isOpen ? 'rotate-180 text-[var(--text-primary)]' : ''
           }`}
         />
       </button>
 
-      {/* ElevenLabs Minimal Floating Menu Panel */}
+      {/* Clean Editorial Dropdown Menu Panel */}
       {isOpen && (
         <div
           role="listbox"
           tabIndex={-1}
-          className={`absolute left-0 right-0 top-full mt-1.5 z-50 bg-white/95 dark:bg-[#1c1917]/95 backdrop-blur-md border border-[#e7e5e4] dark:border-[#38332e] rounded-xl shadow-lg shadow-black/8 ring-1 ring-black/5 p-1 space-y-0.5 max-h-64 overflow-y-auto no-scrollbar animate-in fade-in-0 zoom-in-95 duration-100 ${menuClassName}`}
+          className={`absolute left-0 right-0 top-full mt-1.5 z-50 bg-[var(--bg-surface)] border-[1.5px] border-[var(--border-strong)] rounded-xl shadow-[3px_3px_0px_rgba(10,10,10,0.14)] p-1 space-y-0.5 max-h-64 overflow-y-auto no-scrollbar animate-in fade-in-0 zoom-in-95 duration-100 ${menuClassName}`}
         >
           {options.length === 0 ? (
-            <div className="py-2.5 px-3 text-xs text-[#a8a29e] text-center">
+            <div className="py-2.5 px-3 text-xs text-[var(--text-muted)] text-center">
               No options available
             </div>
           ) : (
@@ -110,13 +110,13 @@ export default function ElevenLabsDropdown({
                   onClick={() => handleSelect(opt)}
                   className={`w-full px-2.5 py-1.5 rounded-lg text-xs cursor-pointer transition flex items-center justify-between gap-2 ${
                     isSelected
-                      ? 'bg-[#f5f5f4] dark:bg-[#292524] text-[#0c0a09] dark:text-white font-semibold'
-                      : 'text-[#44403c] dark:text-[#d6d3d1] hover:bg-[#fafaf9] dark:hover:bg-[#23201d] hover:text-[#0c0a09] dark:hover:text-white'
+                      ? 'bg-[var(--brand-lime)]/35 dark:bg-[var(--brand-orange)]/25 text-[var(--text-primary)] font-semibold'
+                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <span className="truncate">{renderLabel ? renderLabel(opt) : label}</span>
                   {isSelected && (
-                    <i className="fa-solid fa-check text-[10px] text-[#0c0a09] dark:text-white flex-shrink-0 ml-1" />
+                    <i className="fa-solid fa-check text-[10px] text-[var(--brand-orange)] flex-shrink-0 ml-1" />
                   )}
                 </div>
               );

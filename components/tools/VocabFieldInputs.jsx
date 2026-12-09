@@ -83,8 +83,8 @@ export default function VocabFieldInputs({
                 onClick={() => setActiveFormatTarget?.('phonetic')}
                 className={`text-[10px] px-1.5 py-0.5 rounded whitespace-nowrap transition ${
                   activeFormatTarget === 'phonetic'
-                    ? 'bg-[#f0ebf8] text-[#6b38c2] dark:bg-[#34244d] dark:text-[#c4a5f3] font-bold'
-                    : 'text-[#a8a29e] hover:text-[#0c0a09] dark:hover:text-white'
+                    ? 'bg-[var(--brand-violet)]/15 text-[var(--brand-violet)] font-bold'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
                 title={lang === 'th' ? 'ปรับฟอนต์/สไตล์ สัทอักษร' : 'Style IPA'}
               >
@@ -140,8 +140,8 @@ export default function VocabFieldInputs({
                 onClick={() => setActiveFormatTarget?.('thaiRead')}
                 className={`text-[10px] px-1.5 py-0.5 rounded transition ${
                   activeFormatTarget === 'thaiRead'
-                    ? 'bg-[#f0ebf8] text-[#6b38c2] dark:bg-[#34244d] dark:text-[#c4a5f3] font-bold'
-                    : 'text-[#a8a29e] hover:text-[#0c0a09] dark:hover:text-white'
+                    ? 'bg-[var(--brand-violet)]/15 text-[var(--brand-violet)] font-bold'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
                 title={lang === 'th' ? 'ปรับฟอนต์/สไตล์ คำอ่านไทย' : 'Style Thai Reading'}
               >
@@ -198,8 +198,8 @@ export default function VocabFieldInputs({
               onClick={() => setActiveFormatTarget?.('grammar')}
               className={`text-[10px] px-1.5 py-0.5 rounded transition ${
                 activeFormatTarget === 'grammar'
-                  ? 'bg-[#f0ebf8] text-[#6b38c2] dark:bg-[#34244d] dark:text-[#c4a5f3] font-bold'
-                  : 'text-[#a8a29e] hover:text-[#0c0a09] dark:hover:text-white'
+                  ? 'bg-[var(--brand-violet)]/15 text-[var(--brand-violet)] font-bold'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
               title={lang === 'th' ? 'ปรับฟอนต์/สไตล์ ไวยากรณ์' : 'Style Grammar'}
             >
@@ -246,8 +246,8 @@ export default function VocabFieldInputs({
               onClick={() => setActiveFormatTarget?.('ex1')}
               className={`text-[10px] px-1.5 py-0.5 rounded whitespace-nowrap transition ${
                 activeFormatTarget === 'ex1' || activeFormatTarget === 'ex2'
-                  ? 'bg-[#f0ebf8] text-[#6b38c2] dark:bg-[#34244d] dark:text-[#c4a5f3] font-bold'
-                  : 'text-[#a8a29e] hover:text-[#0c0a09] dark:hover:text-white'
+                  ? 'bg-[var(--brand-violet)]/15 text-[var(--brand-violet)] font-bold'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
               title={lang === 'th' ? 'ปรับฟอนต์/สไตล์ ตัวอย่างประโยค' : 'Style Examples'}
             >

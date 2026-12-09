@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useVocab } from '../context/VocabContext';
 import { RATIO_META, normalizeThumbUrl } from '../lib/utils';
 import CanvaColorPicker from './CanvaColorPicker';
+import { DoodleStar } from './doodles/Doodles';
 
 export default function ToolStep3Ratio() {
   const {
@@ -42,30 +43,31 @@ export default function ToolStep3Ratio() {
     <section
       id="tool-sec-ratio"
       data-tool-keywords="3 aspect ratio queue size tiktok reels shorts youtube สัดส่วน ขนาด คิวคลิป"
-      className={`tool-section-card card-magical relative z-20 w-full max-w-full min-w-0 bg-white dark:bg-[#1c1917] border border-[#e7e5e4] dark:border-[#292524] rounded-2xl p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)] ${
+      className={`tool-section-card card-magical relative z-20 w-full max-w-full min-w-0 rounded-2xl p-4 ${
         isCollapsed ? 'is-collapsed' : ''
       }`}
     >
       <div
-        className="tool-card-header flex items-center justify-between mb-3 pb-2 border-b border-[#f0efed] dark:border-[#292524] cursor-pointer select-none"
+        className="tool-card-header flex items-center justify-between mb-3 pb-2.5 border-b border-[var(--border-subtle)] cursor-pointer select-none"
         onClick={() => toggleToolCard('tool-sec-ratio')}
       >
-        <div className="flex items-center space-x-2 text-[#0c0a09] dark:text-white font-semibold text-sm">
-          <span className="w-5 h-5 rounded-full bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] flex items-center justify-center text-[10px] font-mono">
+        <div className="flex items-center space-x-2.5 text-[var(--text-primary)] font-bold text-sm">
+          <span className="w-6 h-6 rounded-lg bg-[var(--brand-yellow)] text-[#0A0A0A] border border-[#0A0A0A] shadow-[1.5px_1.5px_0px_#0A0A0A] flex items-center justify-center text-[11px] font-mono font-bold">
             3
           </span>
-          <span>{lang === 'th' ? 'สัดส่วนภาพ & คิวคลิป' : 'Aspect Ratio & Queue'}</span>
+          <span>{lang === 'th' ? '3. สัดส่วนภาพ & คิวคลิป' : '3. Aspect Ratio & Queue'}</span>
+          <DoodleStar className="w-4 h-4 hidden sm:block" fill="var(--brand-yellow)" />
         </div>
         <div className="flex items-center gap-2">
           <span
             id="selected-badge"
-            className="text-[10px] px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#0c0a09] dark:text-white font-medium"
+            className="text-[10px] px-2.5 py-0.5 rounded-full bg-[var(--brand-yellow)]/30 border border-[var(--brand-yellow)]/60 text-[var(--text-primary)] font-bold"
           >
             {activeClipSequence.length} {lang === 'th' ? 'คลิป' : 'clips'}
           </span>
           <button
             type="button"
-            className="w-6 h-6 rounded-full hover:bg-[#f0efed] dark:hover:bg-[#292524] text-[#777169] hover:text-[#0c0a09] dark:hover:text-white flex items-center justify-center transition"
+            className="w-6 h-6 rounded-full hover:bg-[var(--bg-surface-muted)] text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center justify-center transition"
             title={lang === 'th' ? 'ย่อ / ขยาย' : 'Collapse / Expand'}
           >
             <i className="fa-solid fa-chevron-down text-[10px] tool-collapse-chevron" />
@@ -75,7 +77,7 @@ export default function ToolStep3Ratio() {
 
       <div className="tool-card-body">
         <div className="tool-card-inner space-y-3 w-full max-w-full min-w-0">
-          {/* Brown Rectangle Aspect Ratio Dropdown Selector */}
+          {/* Aspect Ratio Dropdown Selector */}
           <div className="w-full min-w-0">
             <div className="relative w-full min-w-0" id="aspect-ratio-dropdown-wrap">
               <button
@@ -85,22 +87,22 @@ export default function ToolStep3Ratio() {
                   setIsDropdownOpen(!isDropdownOpen);
                 }}
                 id="btn-ratio-dropdown"
-                className="w-full max-w-full min-w-0 px-3 py-2 rounded-xl border border-[#d6d3d1] dark:border-[#44403c] hover:border-[#0c0a09] dark:hover:border-white bg-[#fafafa] dark:bg-[#292524] hover:bg-white dark:hover:bg-[#1c1917] transition flex items-center justify-between gap-2 shadow-2xs"
+                className="w-full max-w-full min-w-0 px-3 py-2 rounded-xl border border-[var(--input-border)] hover:border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] hover:bg-[var(--bg-surface)] transition flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div
                     id="current-ratio-brown-box"
-                    className={`${meta.boxClass} rounded-[5px] bg-[#78716c] text-white flex items-center justify-center text-[10px] font-bold tracking-tight shadow-2xs transition-all flex-shrink-0`}
+                    className={`${meta.boxClass} rounded-[5px] bg-[var(--brand-ink)] dark:bg-[#EFEFEF] text-white dark:text-[#0A0A0A] flex items-center justify-center text-[10px] font-bold tracking-tight transition-all flex-shrink-0`}
                   >
                     {clipAspectRatio}
                   </div>
-                  <span id="current-ratio-label-text" className="text-xs font-semibold text-[#0c0a09] dark:text-white truncate">
+                  <span id="current-ratio-label-text" className="text-xs font-semibold text-[var(--text-primary)] truncate">
                     {meta.text}
                   </span>
                 </div>
                 <i
                   id="ratio-dropdown-chevron"
-                  className={`fa-solid fa-chevron-down text-[10px] text-[#777169] dark:text-[#a8a29e] transition-transform ${
+                  className={`fa-solid fa-chevron-down text-[10px] text-[var(--text-muted)] transition-transform ${
                     isDropdownOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -110,36 +112,36 @@ export default function ToolStep3Ratio() {
               {isDropdownOpen && (
                 <div
                   id="aspect-ratio-dropdown-menu"
-                  className="absolute left-0 right-0 mt-1.5 p-2 bg-white dark:bg-[#1c1917] rounded-xl border border-[#e7e5e4] dark:border-[#292524] shadow-[0_10px_28px_rgba(0,0,0,0.12)] z-40 grid grid-cols-2 gap-2 place-items-center"
+                  className="absolute left-0 right-0 mt-1.5 p-2 bg-[var(--bg-surface)] rounded-xl border-[1.5px] border-[var(--border-strong)] shadow-[3px_3px_0px_rgba(10,10,10,0.14)] z-40 grid grid-cols-2 gap-2 place-items-center"
                 >
                   <button
                     type="button"
                     onClick={() => handleRatioSelect('9:16')}
                     data-ratio="9:16"
-                    className="w-full ratio-opt-btn flex items-center justify-center p-2 rounded-lg hover:bg-[#f0efed] dark:hover:bg-[#292524] transition transform hover:scale-[1.02]"
+                    className="w-full ratio-opt-btn flex items-center justify-center p-2 rounded-lg hover:bg-[var(--bg-surface-muted)] transition"
                   >
                     <div className="flex items-center gap-2">
-                      <div className={`ratio-brown-shape w-6 h-10 rounded-[5px] bg-[#78716c] text-white flex items-center justify-center text-[10px] font-bold shadow-2xs ${
-                        clipAspectRatio === '9:16' ? 'ring-2 ring-[#0c0a09] dark:ring-white ring-offset-2 dark:ring-offset-black' : ''
+                      <div className={`ratio-brown-shape w-6 h-10 rounded-[5px] bg-[var(--brand-ink)] dark:bg-[#EFEFEF] text-white dark:text-[#0A0A0A] flex items-center justify-center text-[10px] font-bold ${
+                        clipAspectRatio === '9:16' ? 'ring-2 ring-[var(--brand-orange)] ring-offset-2' : ''
                       }`}>
                         9:16
                       </div>
-                      <span className="text-xs font-semibold text-[#0c0a09] dark:text-white">TikTok / Reels</span>
+                      <span className="text-xs font-semibold text-[var(--text-primary)]">TikTok / Reels</span>
                     </div>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleRatioSelect('16:9')}
                     data-ratio="16:9"
-                    className="w-full ratio-opt-btn flex items-center justify-center p-2 rounded-lg hover:bg-[#f0efed] dark:hover:bg-[#292524] transition transform hover:scale-[1.02]"
+                    className="w-full ratio-opt-btn flex items-center justify-center p-2 rounded-lg hover:bg-[var(--bg-surface-muted)] transition"
                   >
                     <div className="flex items-center gap-2">
-                      <div className={`ratio-brown-shape w-12 h-7 rounded-[5px] bg-[#78716c] text-white flex items-center justify-center text-[10px] font-bold shadow-2xs ${
-                        clipAspectRatio === '16:9' ? 'ring-2 ring-[#0c0a09] dark:ring-white ring-offset-2 dark:ring-offset-black' : ''
+                      <div className={`ratio-brown-shape w-12 h-7 rounded-[5px] bg-[var(--brand-ink)] dark:bg-[#EFEFEF] text-white dark:text-[#0A0A0A] flex items-center justify-center text-[10px] font-bold ${
+                        clipAspectRatio === '16:9' ? 'ring-2 ring-[var(--brand-orange)] ring-offset-2' : ''
                       }`}>
                         16:9
                       </div>
-                      <span className="text-xs font-semibold text-[#0c0a09] dark:text-white">YouTube / X</span>
+                      <span className="text-xs font-semibold text-[var(--text-primary)]">YouTube / X</span>
                     </div>
                   </button>
                 </div>
@@ -148,15 +150,15 @@ export default function ToolStep3Ratio() {
           </div>
 
           {/* Studio Color Laboratory Background Selector */}
-          <div className="pt-2 border-t border-[#f0efed] dark:border-[#292524] space-y-2">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#0c0a09] dark:text-white" id="bg-color-heading">
+              <span className="text-[11px] font-semibold text-[var(--text-primary)]" id="bg-color-heading">
                 {lang === 'th' ? 'สีพื้นหลัง (Background Color)' : 'Background Color'}
               </span>
               <button
                 type="button"
                 onClick={handleResetBgColor}
-                className="text-[10px] text-[#777169] hover:text-[#0c0a09] dark:text-[#a8a29e] dark:hover:text-white transition"
+                className="text-[10px] text-[var(--text-muted)] hover:text-[var(--brand-orange)] font-medium transition"
               >
                 {lang === 'th' ? 'รีเซ็ตเป็นสีขาว' : 'Reset White'}
               </button>
@@ -168,31 +170,31 @@ export default function ToolStep3Ratio() {
                 type="button"
                 id="btn-bg-color-picker-trigger"
                 onClick={() => setShowBgColorPicker(!showBgColorPicker)}
-                className="w-full flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors shadow-2xs group text-left cursor-pointer"
+                className="w-full flex items-center justify-between p-2.5 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-xl hover:border-[var(--border-strong)] transition-colors group text-left cursor-pointer"
                 aria-label={lang === 'th' ? 'เลือกสีพื้นหลัง' : 'Background Color Picker'}
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="w-7 h-7 rounded-none border border-neutral-200 dark:border-neutral-800 flex-shrink-0 transition-colors duration-200"
+                    className="w-7 h-7 rounded-lg border border-[var(--border-default)] flex-shrink-0 transition-colors duration-200"
                     style={{ backgroundColor: bgColor || '#FFFFFF' }}
                   />
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-mono text-neutral-400 dark:text-neutral-500 uppercase tracking-widest leading-none mb-1">
+                    <span className="text-[9px] font-mono text-[var(--text-muted)] uppercase tracking-widest leading-none mb-1">
                       HEX CODE
                     </span>
                     <span
                       id="bg-color-hex"
-                      className="text-xs font-mono font-semibold text-neutral-800 dark:text-neutral-100 uppercase tracking-wider"
+                      className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase tracking-wider"
                     >
                       {bgColor}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 transition">
+                  <span className="text-[10px] font-mono tracking-wider uppercase text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition">
                     {showBgColorPicker ? (lang === 'th' ? 'ปิดถาดสี' : 'CLOSE') : (lang === 'th' ? 'เลือกสี' : 'PICK COLOR')}
                   </span>
-                  <i className={`fa-solid ${showBgColorPicker ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] text-neutral-400`} />
+                  <i className={`fa-solid ${showBgColorPicker ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] text-[var(--text-muted)]`} />
                 </div>
               </button>
 
@@ -212,15 +214,15 @@ export default function ToolStep3Ratio() {
           </div>
 
           {/* Interactive Free Drag Layout & Guides Control */}
-          <div className="pt-2 border-t border-[#f0efed] dark:border-[#292524] flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0c0a09] dark:text-white">
-              <i className="fa-solid fa-arrows-up-down-left-right text-indigo-500 text-[10px]" />
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-primary)]">
+              <i className="fa-solid fa-arrows-up-down-left-right text-[var(--brand-blue)] text-[10px]" />
               <span>{lang === 'th' ? 'เลื่อนขยับอิสระในพรีวิว' : 'Free Drag & Guides'}</span>
             </div>
             <button
               type="button"
               onClick={resetElementPositions}
-              className="text-[10px] px-2 py-0.5 rounded-md bg-[#fafafa] dark:bg-[#201d1a] border border-[#e7e5e4] dark:border-[#38332e] text-[#777169] dark:text-[#a8a29e] hover:text-[#0c0a09] dark:hover:text-white transition flex items-center gap-1 t-btn-press"
+              className="text-[10px] px-2.5 py-1 rounded-lg bg-[var(--bg-surface-subtle)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition flex items-center gap-1 t-btn-press"
               title={lang === 'th' ? 'รีเซ็ตตำแหน่งทั้งหมดเป็นค่าเริ่มต้น' : 'Reset all element positions to default'}
             >
               <i className="fa-solid fa-rotate-left text-[9px]" />
@@ -229,15 +231,15 @@ export default function ToolStep3Ratio() {
           </div>
 
           {/* Selected Clips Sequence & Python Play Queue Controls */}
-          <div className="pt-2 border-t border-[#f0efed] dark:border-[#292524]">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-medium text-[#777169] dark:text-[#a8a29e]">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
                 {lang === 'th' ? 'คิวคลิปเล่นต่อเนื่อง' : 'Play Queue'}
               </span>
               <button
                 type="button"
                 onClick={playAllClipsWithPython}
-                className="w-7 h-7 bg-[#0c0a09] dark:bg-white hover:bg-[#292524] text-white dark:text-[#0c0a09] rounded-full transition flex items-center justify-center shadow-2xs"
+                className="w-7 h-7 bg-[var(--brand-orange)] hover:bg-[var(--action-primary-hover)] text-white border border-[#0A0A0A] shadow-[1.5px_1.5px_0px_#0A0A0A] rounded-full transition flex items-center justify-center t-btn-press"
                 title={lang === 'th' ? 'เล่นคิวคลิปทั้งหมด' : 'Play Queue'}
                 aria-label={lang === 'th' ? 'เล่นคิวคลิปทั้งหมด' : 'Play Queue'}
               >
@@ -246,7 +248,7 @@ export default function ToolStep3Ratio() {
             </div>
             <div id="sequence-list" className="space-y-1.5 w-full min-w-0">
               {activeClipSequence.length === 0 ? (
-                <div className="text-center py-2 text-xs text-[#777169] dark:text-[#a8a29e]">
+                <div className="text-center py-2.5 text-xs text-[var(--text-muted)] bg-[var(--bg-surface-subtle)] rounded-xl border border-dashed border-[var(--border-default)]">
                   {lang === 'th' ? 'ยังไม่มีคลิปในคิว' : 'No clips in queue'}
                 </div>
               ) : (
@@ -255,25 +257,25 @@ export default function ToolStep3Ratio() {
                   return (
                     <div
                       key={`${clip.id}-${index}`}
-                      className="w-full min-w-0 flex items-center justify-between p-1.5 bg-white dark:bg-[#201d1a] border border-[#e7e5e4] dark:border-[#292524] rounded-xl gap-2"
+                      className="w-full min-w-0 flex items-center justify-between p-1.5 bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-default)] rounded-xl gap-2 transition"
                     >
                       <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <span className="w-5 h-5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#0c0a09] dark:text-white flex items-center justify-center text-[10px] font-mono flex-shrink-0">
+                        <span className="w-5 h-5 rounded-md bg-[var(--brand-ink)] dark:bg-[#EFEFEF] text-white dark:text-[#0A0A0A] flex items-center justify-center text-[10px] font-mono font-bold flex-shrink-0">
                           {index + 1}
                         </span>
                         {thumb && (
                           <img
                             src={thumb}
                             alt=""
-                            className="w-10 h-7 rounded object-cover border border-[#e7e5e4] dark:border-[#44403c] flex-shrink-0"
+                            className="w-10 h-7 rounded-md object-cover border border-[var(--border-subtle)] flex-shrink-0"
                           />
                         )}
                         <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                          <p className="text-xs font-medium text-[#0c0a09] dark:text-white truncate flex-1 min-w-0" title={clip.title}>
+                          <p className="text-xs font-semibold text-[var(--text-primary)] truncate flex-1 min-w-0" title={clip.title}>
                             {clip.title}
                           </p>
                           {clip.duration && (
-                            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#0c0a09] dark:text-white font-mono font-semibold flex-shrink-0 flex items-center gap-0.5">
+                            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono font-semibold flex-shrink-0 flex items-center gap-0.5">
                               <i className="fa-regular fa-clock text-[8px]" />
                               {clip.duration}
                             </span>
@@ -286,7 +288,7 @@ export default function ToolStep3Ratio() {
                           type="button"
                           onClick={() => reorderClip(index, -1)}
                           disabled={index === 0}
-                          className="w-6 h-6 rounded-full hover:bg-[#f0efed] dark:hover:zinc-700 flex items-center justify-center text-[#777169] dark:text-zinc-300 disabled:opacity-20 flex-shrink-0"
+                          className="w-6 h-6 rounded-full hover:bg-[var(--bg-surface)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-20 flex-shrink-0"
                           title={lang === 'th' ? 'เลื่อนขึ้น' : 'Move Up'}
                         >
                           <i className="fa-solid fa-arrow-up text-[10px]" />
@@ -295,7 +297,7 @@ export default function ToolStep3Ratio() {
                           type="button"
                           onClick={() => reorderClip(index, 1)}
                           disabled={index === activeClipSequence.length - 1}
-                          className="w-6 h-6 rounded-full hover:bg-[#f0efed] dark:hover:zinc-700 flex items-center justify-center text-[#777169] dark:text-zinc-300 disabled:opacity-20 flex-shrink-0"
+                          className="w-6 h-6 rounded-full hover:bg-[var(--bg-surface)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-20 flex-shrink-0"
                           title={lang === 'th' ? 'เลื่อนลง' : 'Move Down'}
                         >
                           <i className="fa-solid fa-arrow-down text-[10px]" />
@@ -303,7 +305,7 @@ export default function ToolStep3Ratio() {
                         <button
                           type="button"
                           onClick={() => removeClip(index)}
-                          className="w-6 h-6 rounded-full hover:bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0"
+                          className="w-6 h-6 rounded-full hover:bg-[var(--brand-orange)]/10 text-[var(--brand-orange)] flex items-center justify-center flex-shrink-0"
                           title={lang === 'th' ? 'ลบออกจากคิว' : 'Remove'}
                         >
                           <i className="fa-solid fa-trash-can text-[10px]" />
@@ -317,8 +319,8 @@ export default function ToolStep3Ratio() {
           </div>
 
           {/* Storage Cache Management Action */}
-          <div className="pt-2 border-t border-[#f0efed] dark:border-[#292524] flex items-center justify-between">
-            <span className="text-[10px] text-[#777169] dark:text-[#a8a29e] flex items-center gap-1.5 font-medium">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <span className="text-[10px] text-[var(--text-muted)] flex items-center gap-1.5 font-medium">
               <i className="fa-solid fa-hard-drive text-[9px]" />
               <span>{lang === 'th' ? 'พื้นที่จัดเก็บและแคชชั่วคราว' : 'Storage & Intermediate Cache'}</span>
             </span>
@@ -332,7 +334,7 @@ export default function ToolStep3Ratio() {
                   onConfirm: () => cleanCache()
                 });
               }}
-              className="px-2.5 py-1 rounded-lg bg-[#fafafa] dark:bg-[#201d1a] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-[#e7e5e4] dark:border-[#38332e] text-[10px] font-semibold transition flex items-center gap-1.5 t-btn-press shadow-2xs"
+              className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-subtle)] hover:bg-[var(--brand-orange)]/10 text-[var(--brand-orange)] border border-[var(--border-default)] hover:border-[var(--brand-orange)] text-[10px] font-semibold transition flex items-center gap-1.5 t-btn-press"
               title={lang === 'th' ? 'ล้างไฟล์แคชชั่วคราวเพื่อคืนพื้นที่' : 'Clean Temporary Intermediate Cache'}
             >
               <i className="fa-solid fa-broom text-[9px]" />

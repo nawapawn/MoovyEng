@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useVocab } from '../context/VocabContext';
 import { VENDOR_LABELS, DEFAULT_VENDOR_MODELS } from '../lib/constants';
 import ElevenLabsDropdown from './ElevenLabsDropdown';
+import { DoodleSparkle } from './doodles/Doodles';
 
 const VENDOR_OPTIONS = [
   { id: 'gemini', label: 'Google Gemini' },
@@ -212,30 +213,31 @@ export default function ToolStep1AI() {
     <section
       id="tool-sec-ai"
       data-tool-keywords="1 ai model provider api key gemini openai groq deepseek claude ค่าย โมเดล คีย์"
-      className={`tool-section-card card-magical relative z-30 bg-white dark:bg-[#1c1917] border border-[#e7e5e4] dark:border-[#292524] rounded-2xl p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)] ${
+      className={`tool-section-card card-magical relative z-30 rounded-2xl p-4 ${
         isCollapsed ? 'is-collapsed' : ''
       }`}
     >
       <div
-        className="tool-card-header flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#f0efed] dark:border-[#292524] cursor-pointer select-none"
+        className="tool-card-header flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[var(--border-subtle)] cursor-pointer select-none"
         onClick={() => toggleToolCard('tool-sec-ai')}
       >
-        <div className="flex items-center space-x-2 text-[#0c0a09] dark:text-white font-semibold text-sm">
-          <span className="w-5 h-5 rounded-full bg-[#0c0a09] dark:bg-white text-white dark:text-[#0c0a09] flex items-center justify-center text-[10px] font-mono">
+        <div className="flex items-center space-x-2.5 text-[var(--text-primary)] font-bold text-sm">
+          <span className="w-6 h-6 rounded-lg bg-[var(--brand-orange)] text-white border border-[#0A0A0A] shadow-[1.5px_1.5px_0px_#0A0A0A] flex items-center justify-center text-[11px] font-mono font-bold">
             1
           </span>
           <span>{lang === 'th' ? '1. โมเดล AI & API Key' : '1. AI Model & API Key'}</span>
+          <DoodleSparkle className="w-4 h-4 hidden sm:block" color="var(--brand-orange)" secondaryColor="var(--brand-yellow)" />
         </div>
         <div className="flex items-center gap-2">
           <span
             id="detected-provider-badge"
-            className="text-[10px] px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e] font-semibold uppercase tracking-wider"
+            className="text-[10px] px-2.5 py-0.5 rounded-full bg-[var(--bg-surface-subtle)] border border-[var(--border-default)] text-[var(--text-primary)] font-bold uppercase tracking-wider"
           >
             {(VENDOR_LABELS[aiVendor] || aiVendor).toUpperCase()}
           </span>
           <button
             type="button"
-            className="w-6 h-6 rounded-full hover:bg-[#f0efed] dark:hover:bg-[#292524] text-[#777169] hover:text-[#0c0a09] dark:hover:text-white flex items-center justify-center transition"
+            className="w-6 h-6 rounded-full hover:bg-[var(--bg-surface-muted)] text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center justify-center transition"
             title={lang === 'th' ? 'ย่อ / ขยาย' : 'Collapse / Expand'}
           >
             <i className="fa-solid fa-chevron-down text-[10px] tool-collapse-chevron" />
@@ -247,12 +249,12 @@ export default function ToolStep1AI() {
         <div className="tool-card-inner space-y-3">
           {/* Prominent Model Selector (Front of Step 1 Workflow with High Z-Index) */}
           <div id="model-selector-wrapper" className="relative z-30 transition-all">
-            <label htmlFor="ai-provider" className="block text-[11px] font-semibold text-[#0c0a09] dark:text-white mb-1.5 flex items-center justify-between">
+            <label htmlFor="ai-provider" className="block text-[11px] font-semibold text-[var(--text-primary)] mb-1.5 flex items-center justify-between">
               <span id="model-selector-label" className="flex items-center gap-1.5">
-                <i className="fa-solid fa-sparkles text-amber-500 text-[10px]" />
+                <i className="fa-solid fa-sparkles text-[var(--brand-orange)] text-[10px]" />
                 <span>{lang === 'th' ? 'เลือกโมเดล AI' : 'AI Model Selection'}</span>
               </span>
-              <span id="model-count-badge" className="text-[10px] px-2 py-0.5 rounded-full bg-[#f0efed] dark:bg-[#292524] text-[#777169] dark:text-[#a8a29e] font-mono">
+              <span id="model-count-badge" className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-lime)]/35 dark:bg-[var(--brand-lime)]/20 text-[var(--text-primary)] font-mono font-semibold">
                 {modelsToDisplay.length} {lang === 'th' ? 'โมเดลที่ใช้งานได้' : 'models available'}
               </span>
             </label>
@@ -265,9 +267,9 @@ export default function ToolStep1AI() {
           </div>
 
           {/* Provider & API Key Row (Positioned below Model, Z-20) */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 relative z-20 pt-1 border-t border-[#f0efed] dark:border-[#292524]">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 relative z-20 pt-2 border-t border-[var(--border-subtle)]">
             <div className="sm:col-span-4 relative z-30">
-              <label htmlFor="ai-vendor" className="block text-[11px] font-medium text-[#777169] dark:text-[#a8a29e] mb-1">
+              <label htmlFor="ai-vendor" className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                 {lang === 'th' ? 'ผู้ให้บริการ (Provider)' : 'Provider'}
               </label>
               <ElevenLabsDropdown
@@ -280,7 +282,7 @@ export default function ToolStep1AI() {
             </div>
 
             <div className="sm:col-span-8">
-              <label htmlFor="api-key" className="block text-[11px] font-medium text-[#777169] dark:text-[#a8a29e] mb-1">
+              <label htmlFor="api-key" className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                 API Key
               </label>
               <div className="flex gap-1.5">
@@ -291,12 +293,12 @@ export default function ToolStep1AI() {
                     value={apiKey}
                     onChange={(e) => handleApiKeyInput(e.target.value)}
                     placeholder={lang === 'th' ? 'วางรหัส API Key ที่นี่...' : 'Paste API Key...'}
-                    className="w-full bg-white dark:bg-[#292524] border border-[#d6d3d1] dark:border-[#44403c] rounded-lg px-3 py-1.5 pr-8 text-xs text-[#0c0a09] dark:text-white focus:border-[#0c0a09] dark:focus:border-white focus:outline-none font-mono transition"
+                    className="w-full h-9 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-xl px-3 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--input-focus)] focus:outline-none font-mono transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowKey(!showKey)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#777169] hover:text-[#0c0a09] dark:hover:text-white text-xs"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xs"
                   >
                     <i id="eye-icon" className={`fa-solid ${showKey ? 'fa-eye-slash' : 'fa-eye'}`} />
                   </button>
@@ -306,7 +308,7 @@ export default function ToolStep1AI() {
                   id="btn-verify-key"
                   onClick={verifyKeyAndFetchModels}
                   disabled={isVerifying}
-                  className="w-8 h-8 bg-[#292524] dark:bg-white hover:bg-[#0c0a09] text-white dark:text-[#0c0a09] rounded-lg shadow-xs transition flex items-center justify-center flex-shrink-0 disabled:opacity-50"
+                  className="w-9 h-9 bg-[var(--brand-ink)] dark:bg-[#EFEFEF] hover:bg-[var(--brand-orange)] dark:hover:bg-[var(--brand-orange)] text-white dark:text-[#0A0A0A] dark:hover:text-white rounded-xl transition flex items-center justify-center flex-shrink-0 disabled:opacity-50 t-btn-press"
                   title={lang === 'th' ? 'ตรวจสอบ API Key' : 'Verify API Key'}
                   aria-label="Verify API Key"
                 >
@@ -317,7 +319,7 @@ export default function ToolStep1AI() {
           </div>
 
           {statusText && (
-            <p id="openrouter-status" className="text-[10px] text-[#777169] dark:text-[#a8a29e]">
+            <p id="openrouter-status" className="text-[11px] text-[var(--brand-mint)] font-medium">
               {statusText}
             </p>
           )}

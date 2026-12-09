@@ -176,12 +176,12 @@ export default function MobileBottomNav() {
 
           {/* Right Group: Export & Preview Jump */}
           <div className="flex items-center gap-1 flex-shrink-0">
-            {/* Export Button */}
+            {/* Export Button — Vibrant Orange (#F44E2B) */}
             <button
               type="button"
               onClick={() => setIsExportModalOpen(true)}
               id="btn-mobile-export"
-              className="min-w-[40px] h-10 px-3 bg-[#292524] dark:bg-[#f5f5f4] hover:bg-[#0c0a09] text-white dark:text-[#0c0a09] rounded-xl text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5 t-btn-press"
+              className="btn-ink-outline min-w-[40px] h-10 px-3 bg-[var(--brand-orange)] hover:bg-[var(--action-primary-hover)] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"
               title={lang === 'th' ? 'ส่งออก' : 'Export'}
             >
               <i className="fa-solid fa-cloud-arrow-down text-xs" />
@@ -191,7 +191,7 @@ export default function MobileBottomNav() {
             {/* Return to Phone Preview */}
             <Link
               href="/"
-              className="w-10 h-10 bg-[#0c0a09] dark:bg-white hover:bg-[#292524] text-white dark:text-[#0c0a09] rounded-xl shadow-xs transition flex items-center justify-center t-btn-press"
+              className="w-10 h-10 bg-[var(--brand-ink)] dark:bg-[#EFEFEF] hover:bg-[var(--brand-orange)] text-white dark:text-[#0A0A0A] dark:hover:text-white rounded-xl transition flex items-center justify-center t-btn-press"
               title={t.viewPreview || 'View Preview'}
               aria-label={lang === 'th' ? 'ดูพรีวิว' : 'View Preview'}
             >
